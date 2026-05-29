@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Badger Equipment — Marketing Cloud Next Demo Script</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      background: #f4f6f9;
+      color: #1a1a2e;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #032d60, #0176d3);
+      color: #fff;
+      padding: 28px 40px 24px;
+    }
+    header h1 { font-size: 28px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: #5ba3e0; }
+    header p  { margin-top: 6px; font-size: 13px; opacity: 0.82; }
+
+    .personas {
+      display: flex;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .persona-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      padding: 10px 16px;
+      min-width: 220px;
+    }
+    .persona-card strong { font-size: 13px; display: block; }
+    .persona-card span   { font-size: 12px; opacity: 0.85; }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-preview, .btn-demo {
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-preview {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-preview:hover { background: rgba(255,255,255,0.25); }
+    .btn-demo {
+      background: #f4bc25;
+      color: #3d2c00;
+    }
+    .btn-demo:hover { background: #f9d05a; }
+
+    /* ── Layout ── */
+    main { padding: 28px 32px; }
+
+    /* ── Scene header ── */
+    .scene-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 32px 0 14px;
+    }
+    .scene-badge {
+      background: #0176d3;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border-radius: 20px;
+      padding: 4px 12px;
+      white-space: nowrap;
+    }
+    .scene-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #032d60;
+    }
+
+    /* ── Step label ── */
+    .step-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0176d3;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 20px 0 8px;
+    }
+
+    /* ── Table ── */
+    .script-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 8px;
+    }
+
+    .script-table thead tr {
+      background: #032d60;
+      color: #fff;
+    }
+    .script-table thead th {
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* column widths */
+    .col-talk       { width: 28%; }
+    .col-click      { width: 20%; }
+    .col-value      { width: 20%; }
+    .col-screenshot { width: 14%; }
+    .col-notes      { width: 18%; }
+
+    .script-table tbody tr {
+      border-bottom: 1px solid #e8edf3;
+      vertical-align: top;
+    }
+    .script-table tbody tr:last-child { border-bottom: none; }
+    .script-table tbody tr:hover { background: #f0f5ff; }
+
+    .script-table td {
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* Talk track cell */
+    .talk-track { font-style: italic; color: #1a1a2e; }
+    .talk-track em { font-style: normal; }
+
+    /* Click path cell */
+    .click-path { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; color: #032d60; }
+    .click-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .click-step:last-child { margin-bottom: 0; }
+    .click-num {
+      background: #0176d3;
+      color: #fff;
+      border-radius: 50%;
+      min-width: 18px;
+      height: 18px;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+    .click-text { font-family: inherit; font-size: 12px; color: #032d60; }
+
+    /* Value prop cell */
+    .value-prop {
+      background: #f0f7ff;
+      border-left: 3px solid #0176d3;
+      border-radius: 0 6px 6px 0;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #032d60;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Screenshot cell */
+    .screenshot-box {
+      cursor: pointer;
+      border: 2px dashed #c8d6e5;
+      border-radius: 6px;
+      background: #f9fbfe;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      color: #7b8fa6;
+      padding: 8px;
+      line-height: 1.4;
+    }
+
+    /* Screenshot cell — with real image */
+    .screenshot-box.has-screenshot {
+      border: 1px solid #c8d6e5;
+      background: #000;
+      padding: 0;
+      cursor: zoom-in;
+      overflow: hidden;
+      position: relative;
+      min-height: unset;
+      display: block;
+    }
+    .screenshot-box.has-screenshot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0.93;
+      transition: opacity 0.15s;
+    }
+    .screenshot-box.has-screenshot:hover img { opacity: 1; }
+    .screenshot-box.has-screenshot .expand-hint {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(3,45,96,0.72);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-align: center;
+      padding: 4px;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .screenshot-box.has-screenshot:hover .expand-hint { opacity: 1; }
+
+    /* ── Walkthrough modal ── */
+    .wt-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2,18,40,0.95);
+      z-index: 1000;
+      flex-direction: column;
+    }
+    .wt-overlay.active { display: flex; }
+
+    /* top bar */
+    .wt-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: #021228;
+      flex-shrink: 0;
+    }
+    .wt-step-label {
+      color: #5ba3e0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+    }
+    .wt-counter {
+      color: #4a7aa8;
+      font-size: 16px;
+    }
+    .wt-close {
+      background: none;
+      border: none;
+      color: #7ba8d4;
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+    .wt-close:hover { color: #fff; }
+
+    /* top zone: [arrows+image grid] + right panel */
+    .wt-top {
+      flex: 1 1 auto;
+      display: flex;
+      min-height: 0;
+    }
+
+    /* image+arrow area — 3-column grid so arrows occupy equal gutters */
+    .wt-img-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 80px 1fr 80px;
+      align-items: center;
+      padding: 20px 0;
+    }
+    .wt-img-wrap img {
+      grid-column: 2;
+      width: 100%;
+      max-height: 100%;
+      border-radius: 6px;
+      object-fit: contain;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+      min-height: 0;
+    }
+    .wt-img-placeholder {
+      grid-column: 2;
+      color: #2a4a6a;
+      font-size: 13px;
+      text-align: center;
+      border: 2px dashed #1a3050;
+      border-radius: 8px;
+      padding: 40px 60px;
+    }
+
+    /* arrows sit in their gutter column, centered */
+    .wt-arrow {
+      justify-self: center;
+      align-self: center;
+      background: rgba(1,118,211,0.55);
+      border: 2px solid rgba(1,118,211,0.9);
+      color: #fff;
+      font-size: 26px;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      z-index: 2;
+    }
+    .wt-arrow:hover { background: #0176d3; border-color: #5bb8ff; }
+    .wt-arrow:disabled { opacity: 0.18; cursor: default; }
+    .wt-arrow:disabled:hover { background: rgba(1,118,211,0.55); border-color: rgba(1,118,211,0.9); }
+    .wt-arrow.restart {
+      background: rgba(30,120,60,0.6);
+      border-color: #4caf50;
+      color: #fff;
+      font-size: 22px;
+    }
+    .wt-arrow.restart:hover { background: #2e844a; border-color: #7ecc86; }
+
+    /* right panel: click + value as one block, fixed width, full height of top zone */
+    .wt-col-right {
+      flex: 0 0 540px;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #4a7aaa;
+      overflow: hidden;
+    }
+    .wt-col-right .wt-col {
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 14px 18px;
+    }
+    .wt-col-right .wt-col.click {
+      padding-bottom: 28px;
+    }
+    .wt-col-right .wt-col.value {
+      padding-top: 28px;
+    }
+
+    /* talk track — fixed 5-line height so layout never jumps */
+    .wt-talk-row {
+      flex-shrink: 0;
+      padding: 20px 60px;
+      overflow: hidden;
+      text-align: center;
+      height: calc(22px * 1.6 * 5 + 40px);
+    }
+
+    .wt-col-label {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: #5ba3e0;
+    }
+
+    .wt-col-body {
+      font-size: 19px;
+      line-height: 1.6;
+      color: #c8daea;
+    }
+    .wt-talk-row .wt-col-body {
+      font-size: 22px;
+      line-height: 1.6;
+      color: #c8daea;
+    }
+
+    /* pip dots */
+    .wt-pips {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 0 4px;
+      background: #021228;
+      flex-shrink: 0;
+    }
+    .wt-pip {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #1a3a5a;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .wt-pip.active { background: #0176d3; }
+
+    /* Copyable prompt block */
+    .prompt-block {
+      position: relative;
+      background: #f0f5ff;
+      border: 1px solid #bed0e8;
+      border-radius: 6px;
+      padding: 9px 10px;
+      margin: 6px 0 2px;
+      font-size: 11.5px;
+      color: #032d60;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      font-family: inherit;
+    }
+    .copy-btn {
+      display: block;
+      margin-top: 7px;
+      background: #0176d3;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+    .copy-btn:hover { background: #0264b8; }
+    .copy-btn.copied { background: #2e844a; }
+
+    /* Notes cell */
+    .note {
+      background: #fffbea;
+      border-left: 3px solid #f4bc25;
+      border-radius: 0 6px 6px 0;
+      padding: 7px 9px;
+      font-size: 12px;
+      color: #5a4500;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+    .note:last-child { margin-bottom: 0; }
+
+    /* Inline quote / SMS bubbles */
+    .sms-bubble {
+      display: inline-block;
+      background: #e8f0fe;
+      border-radius: 12px 12px 12px 2px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-style: italic;
+      color: #032d60;
+      margin: 3px 0;
+    }
+    .sms-bubble.outbound {
+      background: #dcf8c6;
+      border-radius: 12px 12px 2px 12px;
+      color: #1a4d0f;
+    }
+
+    /* Key differentiators footer */
+    .diff-section {
+      margin-top: 36px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .diff-header {
+      background: #032d60;
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .diff-item {
+      padding: 16px 18px;
+      border-right: 1px solid #e8edf3;
+    }
+    .diff-item:last-child { border-right: none; }
+    .diff-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0176d3;
+      line-height: 1;
+    }
+    .diff-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #032d60;
+      margin: 6px 0 4px;
+    }
+    .diff-desc { font-size: 12px; color: #4a5568; line-height: 1.5; }
+
+    /* Todos */
+    .todos {
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .todos-header {
+      background: #f4bc25;
+      color: #3d2c00;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .todos ul { padding: 14px 20px; list-style: none; }
+    .todos li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f4f6f9;
+      font-size: 13px;
+      color: #1a1a2e;
+    }
+    .todos li:last-child { border-bottom: none; }
+    .todos li::before {
+      content: "☐";
+      font-size: 15px;
+      color: #f4bc25;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Badger Equipment — Marketing Cloud Next Demo Script</h1>
+  <p>Art of the possible · Quick & focused · Highlights MCNext differentiators · Builds on existing Badger demo</p>
+  <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:18px;">
+    <div class="personas" style="margin-top:0;">
+      <div class="persona-card">
+        <strong>Lauren</strong>
+        <span>Badger Marketing Manager — oversees multiple divisions incl. Equipment</span>
+      </div>
+      <div class="persona-card">
+        <strong>Bob</strong>
+        <span>Existing Badger customer, based in Chicago (update profile picture before demo)</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-preview" onclick="openModal(0)">&#9654; Preview</button>
+      <a class="btn-demo" href="https://demo.mysalesforcedemo.com/fa68ca07-b134-4a66-8993-61701f8dac35" target="_blank">&#9654; Demo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ═══════════════════════════════════════════
+       SCENE 0 — SETUP / BACKGROUND
+  ═══════════════════════════════════════════ -->
+  <div class="scene-header">
+    <span class="scene-badge">Setup</span>
+    <h2>Background Narrative</h2>
+  </div>
+
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Badger's product team just launched a new product — the OBD2 Diagnostics Sensor. It's a great cross-sell opportunity for existing customers and a big driver of incremental service appointments.<br><br>
+          The product team has done their part. Now it falls to Lauren, the marketer, to turn a product spec sheet into a full marketing campaign that drives awareness and demand.<br><br>
+          Here's the challenge: all she's been handed is a single file. That's where we start."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Open the <a href="https://amcr0la.lightning.force.com/lightning/r/ContentDocument/069KX000004tpGIYAY/view" target="_blank" style="color:#0176d3;">spec sheet file</a> <em style="color:#7b8fa6;">(favorite this record for easy access later)</em></span></div>
+        </td>
+        <td><div class="value-prop">Sets the real-world stakes: marketer starts with nothing but a spec sheet and needs to move fast.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(0)">
+            <img src="screenshots/00%20-%20spec%20sheet.png" alt="00 — Spec sheet" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td><div class="note">Keep this brief — 30–45 seconds max. The demo does the heavy lifting.</div></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ═══════════════════════════════════════════
+       SCENE 1 — LAUREN
+  ═══════════════════════════════════════════ -->
+  <div class="scene-header">
+    <span class="scene-badge">Scene 1</span>
+    <h2>Lauren — AI-Powered Campaign Creation</h2>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step-label">Step 1 — Upload Spec Sheet &amp; Prompt the Agent</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Lauren opens Salesforce and uploads the product spec sheet directly into the platform. She doesn't need to write copy or build anything manually — she just tells the agent what she wants.<br><br>
+          Her prompt covers three things: the campaign goal, the target audience, and the division she's running this for. That's it. She hits submit and lets the agent go to work."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Open the Agentforce side panel</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Paste your prompt:
+            <div class="prompt-block" id="step1-prompt">Help me develop a campaign based on this file: 069KX000004tpGIYAY.
+
+The goal of this campaign is to drive awareness and demand for the product, which is a new product we are now bringing to market.
+
+The ideal audience for this product is the following:
+1. Our high-value customers that have spent at least $5,000 with us in the last year.
+2. Those that have completed service within the last year.
+3. Those that have purchased any agricultural or heavy machinery products.</div>
+            <button class="copy-btn" onclick="copyPrompt('step1-prompt', this)">Copy to clipboard</button>
+          </span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Submit</span></div>
+        </td>
+        <td><div class="value-prop">A marketer with zero copy-writing time can kick off a full campaign from a single file and a plain-language prompt.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(1)">
+            <img src="screenshots/01%20-%20campaign%20brief.png" alt="01 — Campaign brief and agent prompt" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Read the audience criteria aloud as you type them in: $5K+ spend, recent service appt, agri/heavy machinery purchases.</div>
+          <div class="note">Division field: select "Badger Equipment."</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 2a -->
+  <div class="step-label">Step 2a — Review the Generated Segment</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Fast-forward past the agent processing — let's jump into the campaign record it created.<br><br>
+          First thing Lauren does is check the segment. Any data we've ingested into the platform can be used for rich audience building, and here the AI used natural language to build this segment directly from what Lauren described in her prompt.<br><br>
+          Customers who spent $5K+ in the last two years, or purchased from agricultural or heavy machinery categories, or recently had a service experience. That's exactly what she asked for. She validates it and moves on."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Open the <a href="https://amcr0la.lightning.force.com/lightning/r/Campaign/701KX0000008xg8YAA/view" target="_blank" style="color:#0176d3;">campaign record</a> <em style="color:#7b8fa6;">(favorite this record for easy access later)</em></span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Click into the Segment</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Review criteria, confirm match</span></div>
+          <div class="click-step"><span class="click-num">4</span><span class="click-text">Return to the <a href="https://amcr0la.lightning.force.com/lightning/r/Campaign/701KX0000008xg8YAA/view" target="_blank" style="color:#0176d3;">campaign record</a> <em style="color:#7b8fa6;">(using your favorites dropdown)</em></span></div>
+        </td>
+        <td><div class="value-prop">No query builder. No SQL. Lauren described her audience in plain language and the platform built it — using any data in the system.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(2)">
+            <img src="screenshots/02%20-%20Segmentation.png" alt="02 — Segmentation" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Point out that the segment criteria match word-for-word what Lauren typed — this lands well.</div>
+          <div class="note">Good moment to say: "This works with whatever data you have in the platform — not just what ships out of the box."</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 2b -->
+  <div class="step-label">Step 2b — Review the Generated Emails</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Now Lauren reviews the emails. Remember — when she started, all she had was a spec sheet. The agent translated that file into three on-brand marketing emails.<br><br>
+          She didn't write a single word of copy. She reviews the content, makes any tweaks she needs, and approves.<br><br>
+          From one file and one prompt: a segmented audience and three ready-to-send emails."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Scroll to the Emails section of the campaign record → click the <strong>chevron (›)</strong> on the right of the email row → click <strong>Edit</strong> to open the email</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Review subject line, body, and CTA</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Click the <strong>back button</strong> (top left) → click <strong>Leave</strong> on the modal to return to the campaign</span></div>
+        </td>
+        <td><div class="value-prop">Spec sheet → 3 on-brand emails in minutes. No copywriter, no briefing doc, no back-and-forth with the product team.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(3)">
+            <img src="screenshots/03%20-%20Email.png" alt="03 — Email preview" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Don't over-index on the individual emails — the point is speed and quality, not the specific copy.</div>
+          <div class="note">If the audience asks about brand voice / guardrails, call out that brand guidelines can be configured.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ═══════════════════════════════════════════
+       SCENE 2 — BOB
+  ═══════════════════════════════════════════ -->
+  <div class="scene-header">
+    <span class="scene-badge">Scene 2</span>
+    <h2>Bob — Two-Way SMS Engagement</h2>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step-label">Step 1 — Bob Receives the Email</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Now let's shift to Bob — an existing Badger customer in Chicago. He's a member of the segment Lauren just defined. He gets the email, reads through it, and notices a prompt to text a number for more info on Badger products. He's on the go, so he decides to give it a try."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Switch to Bob persona / inbox view</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Show the product launch email in Bob's inbox</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Highlight the SMS CTA / number in the email</span></div>
+        </td>
+        <td><div class="value-prop">The email Lauren built reaches exactly the right customer — Bob is in the segment because he fits all the criteria.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(4)">
+            <img src="screenshots/04%20-%20Email.png" alt="04 — Bob's inbox email" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Brief transition — just orient the audience that we're now in the customer's shoes.</div>
+          <div class="note">Can be shown from phone or desktop.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 2 -->
+  <div class="step-label">Step 2 — Bob Texts the Number</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Bob texts the number. A moment later the agent responds with a menu of options — product info, troubleshooting, warranty, booking a meeting, upcoming events.<br><br>
+          This is where it gets interesting. This conversation can go in a lot of different directions depending on what the customer — or your audience — cares about most."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Open SMS window</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Bob texts the number from the email</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Agent responds with menu of options</span></div>
+        </td>
+        <td><div class="value-prop">Two-way SMS — customers can initiate a real conversation on their own terms, from any device, without downloading an app.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(5)">
+            <img src="screenshots/05%20-%20SMS%201.png" alt="05 — SMS initial" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note"><strong>Flexibility note:</strong> Pivot the SMS flow based on the room. Service team? Ask about service. Product focus? Ask about product specs. For this script, Bob wants to find an event.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 3 -->
+  <div class="step-label">Step 3 — Bob Asks About Events</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Bob's interested in the OBD2 sensor, but he's very hands-on — he wants to try it before he talks to sales. So he asks about upcoming events in Chicago."
+          <br><br>
+          <span class="sms-bubble outbound">"Does Badger have any upcoming events in Chicago?"</span>
+          <br>
+          "The agent returns a list of local events. There's one in May, but Bob can't make it."
+          <br><br>
+          <span class="sms-bubble outbound">"Do you have anything coming up in August?"</span>
+          <br>
+          "The agent surfaces an August event in Chicago. Bob wants to confirm before committing."
+          <br><br>
+          <span class="sms-bubble outbound">"Will the OBD2 Diagnostics product be featured at this event?"</span>
+          <br>
+          "The agent confirms it will."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Type: "Does Badger have any upcoming events in Chicago?"</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Wait for agent response (event list)</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Type: "Do you have anything in August?"</span></div>
+          <div class="click-step"><span class="click-num">4</span><span class="click-text">Wait for agent response (August event)</span></div>
+          <div class="click-step"><span class="click-num">5</span><span class="click-text">Type: "Will the OBD2 Diagnostics product be featured?"</span></div>
+          <div class="click-step"><span class="click-num">6</span><span class="click-text">Wait for confirmation</span></div>
+        </td>
+        <td><div class="value-prop">The agent responds dynamically to whatever the customer asks — pulling from event data, product data, and marketing context in real time. No scripted bot, no keyword matching.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(6)">
+            <img src="screenshots/06%20-%20SMS%202.png" alt="06 — SMS events conversation" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Give the agent a beat to respond between each message — don't rush the pauses.</div>
+          <div class="note">The May-to-August sequence shows the agent handles follow-up context, not just isolated questions.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 4 -->
+  <div class="step-label">Step 4 — Bob Registers</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Bob's sold. He wants to register."
+          <br><br>
+          <span class="sms-bubble outbound">"I would like to register."</span>
+          <br>
+          "The agent sends him a personalized registration link. He clicks through to the event landing page, fills out his information, and registers."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Type: "I would like to register."</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Agent sends registration link</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Click link → event landing page</span></div>
+          <div class="click-step"><span class="click-num">4</span><span class="click-text">Fill out registration form</span></div>
+          <div class="click-step"><span class="click-num">5</span><span class="click-text">Submit → show confirmation</span></div>
+        </td>
+        <td><div class="value-prop">From an email to a registration in a single SMS thread — no app, no login, no friction. The customer went from awareness to action in minutes.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(7)">
+            <img src="screenshots/07%20-%20Landing%20Page.png" alt="07 — Landing Page" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Show the confirmation message in the SMS thread after registration — closes the loop for the audience.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 5 -->
+  <div class="step-label">Step 5 — Back in Salesforce: Close the Loop</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Now flip back to Salesforce. Everything Bob just did is captured — his SMS conversation, his registration, all of it tied back to the campaign record.<br><br>
+          Marketing has full visibility from first touch to registered attendee. Nothing falls through the cracks."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Navigate to Campaign record (August event)</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Open Campaign Members — show Bob's registration</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Show campaign analytics view (in progress)</span></div>
+        </td>
+        <td><div class="value-prop">Every customer interaction — email open, SMS conversation, event registration — is captured and attributed in Salesforce. Complete funnel visibility in one place.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(8)">
+            <img src="screenshots/08%20-%20Campaign%20Members.png" alt="08 — Campaign Members" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Analytics view still needs to be built out — flag internally before demo.</div>
+          <div class="note">Registration data shown is from demo form — confirm what fields are visible before presenting.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ═══════════════════════════════════════════
+       KEY DIFFERENTIATORS
+  ═══════════════════════════════════════════ -->
+  <div class="diff-section">
+    <div class="diff-header">Key Differentiators to Reinforce</div>
+    <div class="diff-grid">
+      <div class="diff-item">
+        <div class="diff-num">01</div>
+        <div class="diff-title">AI Campaign Generation from a File</div>
+        <div class="diff-desc">Spec sheet → segment + 3 on-brand emails from a single prompt. No copywriter, no briefing doc.</div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">02</div>
+        <div class="diff-title">Natural Language Segmentation</div>
+        <div class="diff-desc">No query builder. Lauren described her audience and the platform built it — using any ingested data.</div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">03</div>
+        <div class="diff-title">Two-Way Conversational SMS</div>
+        <div class="diff-desc">Dynamic, personalized, agent-driven nurture at scale. Real conversations, not scripted keywords.</div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">04</div>
+        <div class="diff-title">End-to-End Data Capture</div>
+        <div class="diff-desc">Every interaction — email, SMS, registration — tied back to Salesforce. Full funnel visibility.</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       TO-DOS
+  ═══════════════════════════════════════════ -->
+  <div class="todos">
+    <div class="todos-header">Demo To-Dos / Open Items</div>
+    <ul>
+      <li>Update Bob's profile picture</li>
+      <li>Build out campaign analytics view for the August event</li>
+      <li>Confirm which demo data is visible in Campaign Members before presenting</li>
+      <li>Decide on AE talking points — SE angle is clear, commercial framing for AEs needs more thought</li>
+    </ul>
+  </div>
+
+</main>
+
+<!-- ── Walkthrough modal ── -->
+<div class="wt-overlay" id="wt-modal">
+  <div class="wt-topbar">
+    <span class="wt-step-label" id="wt-step-label"></span>
+    <span class="wt-counter" id="wt-counter"></span>
+    <button class="wt-close" id="wt-close-btn">&times;</button>
+  </div>
+  <div class="wt-top">
+    <div class="wt-img-wrap">
+      <button class="wt-arrow prev" id="wt-prev">&#8249;</button>
+      <img id="wt-img" src="" alt="" style="display:none;" />
+      <div class="wt-img-placeholder" id="wt-placeholder">No screenshot yet</div>
+      <button class="wt-arrow next" id="wt-next">&#8250;</button>
+    </div>
+    <div class="wt-col-right">
+      <div class="wt-col click">
+        <div class="wt-col-label">Click Path</div>
+        <div class="wt-col-body" id="wt-click"></div>
+      </div>
+      <div class="wt-col value">
+        <div class="wt-col-label">Value Prop</div>
+        <div class="wt-col-body" id="wt-value"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wt-talk-row">
+    <div class="wt-col-label">Talk Track</div>
+    <div class="wt-col-body" id="wt-talk"></div>
+  </div>
+  <div class="wt-pips" id="wt-pips"></div>
+</div>
+
+<script>
+  /* ── Step data ── */
+  const STEPS = [
+    {
+      label: 'Setup — Background Narrative',
+      img: 'screenshots/00%20-%20spec%20sheet.png',
+      talk: 'Badger\'s product team just launched a new product — the OBD2 Diagnostics Sensor. It\'s a great cross-sell opportunity for existing customers and a big driver of incremental service appointments.<br><br>The product team has done their part. Now it falls to Lauren, the marketer, to turn a product spec sheet into a full marketing campaign that drives awareness and demand.<br><br>Here\'s the challenge: all she\'s been handed is a single file. That\'s where we start.',
+      click: '<b>1.</b> Open the <a href="https://amcr0la.lightning.force.com/lightning/r/ContentDocument/069KX000004tpGIYAY/view" target="_blank" style="color:#5bd4a0;">spec sheet file</a> <em style="color:#4a7aa8;">(favorite this record for easy access later)</em>',
+      value: 'Sets the real-world stakes: marketer starts with nothing but a spec sheet and needs to move fast.'
+    },
+    {
+      label: 'Scene 1 · Step 1 — Upload Spec Sheet & Prompt the Agent',
+      img: 'screenshots/01%20-%20campaign%20brief.png',
+      talk: 'Lauren opens Salesforce and uploads the product spec sheet directly into the platform. She doesn\'t need to write copy or build anything manually — she just tells the agent what she wants.<br><br>Her prompt covers three things: the campaign goal, the target audience, and the division she\'s running this for. That\'s it. She hits submit and lets the agent go to work.',
+      click: '<b>1.</b> Open the Agentforce side panel<br><b>2.</b> Paste your prompt (see table)<br><b>3.</b> Submit',
+      value: 'A marketer with zero copy-writing time can kick off a full campaign from a single file and a plain-language prompt.'
+    },
+    {
+      label: 'Scene 1 · Step 2a — Review the Generated Segment',
+      img: 'screenshots/02%20-%20Segmentation.png',
+      talk: 'Fast-forward past the agent processing — let\'s jump into the campaign record it created.<br><br>First thing Lauren does is check the segment. Any data we\'ve ingested into the platform can be used for rich audience building, and here the AI used natural language to build this segment directly from what Lauren described in her prompt.<br><br>Customers who spent $5K+ in the last two years, or purchased from agricultural or heavy machinery categories, or recently had a service experience. That\'s exactly what she asked for. She validates it and moves on.',
+      click: '<b>1.</b> Open the <a href="https://amcr0la.lightning.force.com/lightning/r/Campaign/701KX0000008xg8YAA/view" target="_blank" style="color:#5bd4a0;">campaign record</a> <em style="color:#4a7aa8;">(favorite for easy access)</em><br><b>2.</b> Click into the Segment<br><b>3.</b> Review criteria, confirm match<br><b>4.</b> Return to the <a href="https://amcr0la.lightning.force.com/lightning/r/Campaign/701KX0000008xg8YAA/view" target="_blank" style="color:#5bd4a0;">campaign record</a> <em style="color:#4a7aa8;">(using your favorites dropdown)</em>',
+      value: 'No query builder. No SQL. Lauren described her audience in plain language and the platform built it — using any data in the system.'
+    },
+    {
+      label: 'Scene 1 · Step 2b — Review the Generated Emails',
+      img: 'screenshots/03%20-%20Email.png',
+      talk: 'Now Lauren reviews the emails. Remember — when she started, all she had was a spec sheet. The agent translated that file into three on-brand marketing emails.<br><br>She didn\'t write a single word of copy. She reviews the content, makes any tweaks she needs, and approves.<br><br>From one file and one prompt: a segmented audience and three ready-to-send emails.',
+      click: '<b>1.</b> Scroll to Emails section → click the <b>chevron (›)</b> on the email row → click <b>Edit</b><br><b>2.</b> Review subject line, body, and CTA<br><b>3.</b> Click <b>back button</b> (top left) → click <b>Leave</b> to return',
+      value: 'Spec sheet → 3 on-brand emails in minutes. No copywriter, no briefing doc, no back-and-forth with the product team.'
+    },
+    {
+      label: 'Scene 2 · Step 1 — Bob Receives the Email',
+      img: 'screenshots/04%20-%20Email.png',
+      talk: 'Now let\'s shift to Bob — an existing Badger customer in Chicago. He\'s a member of the segment Lauren just defined. He gets the email, reads through it, and notices a prompt to text a number for more info on Badger products. He\'s on the go, so he decides to give it a try.',
+      click: '<b>1.</b> Switch to Bob persona / inbox view<br><b>2.</b> Show the product launch email in Bob\'s inbox<br><b>3.</b> Highlight the SMS CTA / number in the email',
+      value: 'The email Lauren built reaches exactly the right customer — Bob is in the segment because he fits all the criteria.'
+    },
+    {
+      label: 'Scene 2 · Step 2 — Bob Texts the Number',
+      img: 'screenshots/05%20-%20SMS%201.png',
+      talk: 'Bob texts the number. A moment later the agent responds with a menu of options — product info, troubleshooting, warranty, booking a meeting, upcoming events.<br><br>This is where it gets interesting. This conversation can go in a lot of different directions depending on what the customer — or your audience — cares about most.',
+      click: '<b>1.</b> Open SMS window<br><b>2.</b> Bob texts the number from the email<br><b>3.</b> Agent responds with menu of options',
+      value: 'Two-way SMS — customers can initiate a real conversation on their own terms, from any device, without downloading an app.'
+    },
+    {
+      label: 'Scene 2 · Step 3 — Bob Asks About Events',
+      img: 'screenshots/06%20-%20SMS%202.png',
+      talk: 'Bob\'s interested in the OBD2 sensor, but he\'s very hands-on — he wants to try it before he talks to sales. So he asks about upcoming events in Chicago.<br><br>"Does Badger have any upcoming events in Chicago?" → Agent returns a list. There\'s one in May, but Bob can\'t make it.<br><br>"Do you have anything in August?" → Agent surfaces an August Chicago event.<br><br>"Will the OBD2 Diagnostics product be featured?" → Agent confirms it will.',
+      click: '<b>1.</b> Type: "Does Badger have any upcoming events in Chicago?"<br><b>2.</b> Wait for agent response<br><b>3.</b> Type: "Do you have anything in August?"<br><b>4.</b> Wait for agent response<br><b>5.</b> Type: "Will the OBD2 Diagnostics product be featured?"<br><b>6.</b> Wait for confirmation',
+      value: 'The agent responds dynamically to whatever the customer asks — pulling from event data, product data, and marketing context in real time. No scripted bot, no keyword matching.'
+    },
+    {
+      label: 'Scene 2 · Step 4 — Bob Registers',
+      img: 'screenshots/07%20-%20Landing%20Page.png',
+      talk: 'Bob\'s sold. He wants to register.<br><br>"I would like to register."<br><br>The agent sends him a personalized registration link. He clicks through to the event landing page, fills out his information, and registers.',
+      click: '<b>1.</b> Type: "I would like to register."<br><b>2.</b> Agent sends registration link<br><b>3.</b> Click link → event landing page<br><b>4.</b> Fill out registration form<br><b>5.</b> Submit → show confirmation',
+      value: 'From an email to a registration in a single SMS thread — no app, no login, no friction. The customer went from awareness to action in minutes.'
+    },
+    {
+      label: 'Scene 2 · Step 5 — Back in Salesforce: Close the Loop',
+      img: 'screenshots/08%20-%20Campaign%20Members.png',
+      talk: 'Now flip back to Salesforce. Everything Bob just did is captured — his SMS conversation, his registration, all of it tied back to the campaign record.<br><br>Marketing has full visibility from first touch to registered attendee. Nothing falls through the cracks.',
+      click: '<b>1.</b> Navigate to Campaign record (August event)<br><b>2.</b> Open Campaign Members — show Bob\'s registration<br><b>3.</b> Show campaign analytics view (in progress)',
+      value: 'Every customer interaction — email open, SMS conversation, event registration — is captured and attributed in Salesforce. Complete funnel visibility in one place.'
+    }
+  ];
+
+  let currentStep = 0;
+
+  function buildPips() {
+    const pips = document.getElementById('wt-pips');
+    pips.innerHTML = '';
+    STEPS.forEach(function(_, i) {
+      const pip = document.createElement('div');
+      pip.className = 'wt-pip' + (i === currentStep ? ' active' : '');
+      pip.addEventListener('click', function() { goToStep(i); });
+      pips.appendChild(pip);
+    });
+  }
+
+  function goToStep(i) {
+    currentStep = i;
+    const s = STEPS[i];
+    document.getElementById('wt-step-label').textContent = s.label;
+    document.getElementById('wt-counter').textContent = (i + 1) + ' / ' + STEPS.length;
+    document.getElementById('wt-talk').innerHTML = s.talk.replace(/<br><br>/gi, ' ');
+    document.getElementById('wt-click').innerHTML = s.click;
+    document.getElementById('wt-value').innerHTML = s.value;
+
+    const img = document.getElementById('wt-img');
+    const ph  = document.getElementById('wt-placeholder');
+    if (s.img) {
+      img.src = s.img;
+      img.style.display = 'block';
+      ph.style.display  = 'none';
+    } else {
+      img.style.display = 'none';
+      ph.style.display  = 'flex';
+      ph.textContent    = 'Screenshot coming soon';
+    }
+
+    document.getElementById('wt-prev').disabled = (i === 0);
+    const nextBtn = document.getElementById('wt-next');
+    if (i === STEPS.length - 1) {
+      nextBtn.disabled = false;
+      nextBtn.classList.add('restart');
+      nextBtn.innerHTML = '&#8635;';
+      nextBtn.title = 'Restart';
+    } else {
+      nextBtn.disabled = false;
+      nextBtn.classList.remove('restart');
+      nextBtn.innerHTML = '&#8250;';
+      nextBtn.title = '';
+    }
+    buildPips();
+  }
+
+  function openModal(stepIndex) {
+    currentStep = stepIndex;
+    document.getElementById('wt-modal').classList.add('active');
+    goToStep(stepIndex);
+  }
+
+  document.getElementById('wt-close-btn').addEventListener('click', function() {
+    document.getElementById('wt-modal').classList.remove('active');
+  });
+  document.getElementById('wt-prev').addEventListener('click', function() {
+    if (currentStep > 0) goToStep(currentStep - 1);
+  });
+  document.getElementById('wt-next').addEventListener('click', function() {
+    if (currentStep < STEPS.length - 1) {
+      goToStep(currentStep + 1);
+    } else {
+      goToStep(0);
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('wt-modal').classList.contains('active')) return;
+    if (e.key === 'Escape')       document.getElementById('wt-modal').classList.remove('active');
+    if (e.key === 'ArrowRight') currentStep < STEPS.length - 1 ? goToStep(currentStep + 1) : goToStep(0);
+    if (e.key === 'ArrowLeft'  && currentStep > 0)                goToStep(currentStep - 1);
+  });
+
+  function copyPrompt(id, btn) {
+    const text = document.getElementById(id).textContent.trim();
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(function() {
+        btn.textContent = 'Copy to clipboard';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>

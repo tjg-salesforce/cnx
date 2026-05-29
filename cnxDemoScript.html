@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Badger Equipment — Marketing Cloud Next Demo Script</title>
+  <script>if (window.location.hash === '#preview') document.documentElement.style.visibility = 'hidden';</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      background: #f4f6f9;
+      color: #1a1a2e;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #032d60, #0176d3);
+      color: #fff;
+      padding: 28px 40px 24px;
+    }
+    header h1 { font-size: 28px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: #5ba3e0; }
+    header p  { margin-top: 6px; font-size: 13px; opacity: 0.82; }
+
+    .personas {
+      display: flex;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .persona-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      padding: 10px 16px;
+      min-width: 220px;
+    }
+    .persona-card strong { font-size: 13px; display: block; }
+    .persona-card span   { font-size: 12px; opacity: 0.85; }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-preview, .btn-practice, .btn-demo {
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-preview {
+      background: #0176d3;
+      color: #fff;
+    }
+    .btn-preview:hover { background: #0264b8; }
+    .btn-practice {
+      background: #e8650a;
+      color: #fff;
+      border: none;
+    }
+    .btn-practice:hover { background: #f07530; }
+    .btn-demo {
+      background: #2e844a;
+      color: #fff;
+    }
+    .btn-demo:hover { background: #3ba755; }
+
+    /* ── Layout ── */
+    main { padding: 28px 32px; }
+
+    /* ── Scene header ── */
+    .scene-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 32px 0 14px;
+    }
+    .scene-badge {
+      background: #0176d3;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border-radius: 20px;
+      padding: 4px 12px;
+      white-space: nowrap;
+    }
+    .scene-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #032d60;
+    }
+
+    /* ── Step label ── */
+    .step-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0176d3;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 20px 0 8px;
+    }
+
+    /* ── Table ── */
+    .script-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 8px;
+    }
+
+    .script-table thead tr {
+      background: #032d60;
+      color: #fff;
+    }
+    .script-table thead th {
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* column widths */
+    .col-talk       { width: 35%; }
+    .col-click      { display: none; }
+    .col-value      { width: 26%; }
+    .col-screenshot { width: 16%; }
+    .col-notes      { width: 23%; }
+    .script-table tbody td:nth-child(2) { display: none; }
+
+    .script-table tbody tr {
+      border-bottom: 1px solid #e8edf3;
+      vertical-align: top;
+    }
+    .script-table tbody tr:last-child { border-bottom: none; }
+    .script-table tbody tr:hover { background: #f0f5ff; }
+
+    .script-table td {
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* Talk track cell */
+    .talk-track { font-style: italic; color: #1a1a2e; }
+    .talk-track em { font-style: normal; }
+
+    /* Click path cell */
+    .click-path { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; color: #032d60; }
+    .click-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .click-step:last-child { margin-bottom: 0; }
+    .click-num {
+      background: #0176d3;
+      color: #fff;
+      border-radius: 50%;
+      min-width: 18px;
+      height: 18px;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+    .click-text { font-family: inherit; font-size: 12px; color: #032d60; }
+
+    /* Value prop cell */
+    .value-prop {
+      background: #f0f7ff;
+      border-left: 3px solid #0176d3;
+      border-radius: 0 6px 6px 0;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #032d60;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Screenshot cell */
+    .screenshot-box {
+      cursor: pointer;
+      border: 2px dashed #c8d6e5;
+      border-radius: 6px;
+      background: #f9fbfe;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      color: #7b8fa6;
+      padding: 8px;
+      line-height: 1.4;
+    }
+
+    /* Screenshot cell — with real image */
+    .screenshot-box.has-screenshot {
+      border: 1px solid #c8d6e5;
+      background: #000;
+      padding: 0;
+      cursor: zoom-in;
+      overflow: hidden;
+      position: relative;
+      min-height: unset;
+      display: block;
+    }
+    .screenshot-box.has-screenshot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0.93;
+      transition: opacity 0.15s;
+    }
+    .screenshot-box.has-screenshot:hover img { opacity: 1; }
+    .screenshot-box.has-screenshot .expand-hint {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(3,45,96,0.72);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-align: center;
+      padding: 4px;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .screenshot-box.has-screenshot:hover .expand-hint { opacity: 1; }
+
+    /* ── Walkthrough modal ── */
+    .wt-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0d0d0d;
+      z-index: 1000;
+      flex-direction: column;
+    }
+    .wt-overlay.active { display: flex; }
+
+    /* top bar */
+    .wt-topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: #111;
+      border-bottom: 1px solid #cc0000;
+      flex-shrink: 0;
+    }
+    .wt-step-label {
+      color: #cc0000;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+    }
+    .wt-counter {
+      color: #666;
+      font-size: 16px;
+    }
+    .wt-close {
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+    .wt-close:hover { color: #fff; }
+
+    /* top zone: [arrows+image grid] + right panel */
+    .wt-top {
+      flex: 1 1 auto;
+      display: flex;
+      min-height: 0;
+    }
+
+    /* image+arrow area — 3-column grid so arrows occupy equal gutters */
+    .wt-img-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 80px 1fr 80px;
+      align-items: center;
+      padding: 20px 0;
+    }
+    .wt-img-wrap img {
+      grid-column: 2;
+      width: 100%;
+      max-height: 100%;
+      border-radius: 6px;
+      object-fit: contain;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.8);
+      min-height: 0;
+    }
+    .wt-img-placeholder {
+      grid-column: 2;
+      color: #444;
+      font-size: 13px;
+      text-align: center;
+      border: 2px dashed #333;
+      border-radius: 8px;
+      padding: 40px 60px;
+    }
+
+    /* arrows sit in their gutter column, centered */
+    .wt-arrow {
+      justify-self: center;
+      align-self: center;
+      background: rgba(204,0,0,0.4);
+      border: 2px solid rgba(204,0,0,0.8);
+      color: #fff;
+      font-size: 26px;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      z-index: 2;
+    }
+    .wt-arrow:hover { background: #cc0000; border-color: #ff4444; }
+    .wt-arrow:disabled { opacity: 0.18; cursor: default; }
+    .wt-arrow:disabled:hover { background: rgba(204,0,0,0.4); border-color: rgba(204,0,0,0.8); }
+    .wt-arrow.restart {
+      background: rgba(204,0,0,0.4);
+      border-color: rgba(204,0,0,0.8);
+      color: #fff;
+      font-size: 22px;
+    }
+    .wt-arrow.restart:hover { background: #cc0000; border-color: #ff4444; }
+
+    /* right panel */
+    .wt-col-right {
+      flex: 0 0 540px;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #2a2a2a;
+      overflow: hidden;
+    }
+    .wt-col-right .wt-col {
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 14px 18px;
+    }
+    .wt-col-right .wt-col.value {
+      padding-top: 14px;
+    }
+
+    .wt-col-label {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: #cc0000;
+    }
+
+    .wt-col-body {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #c0c0c0;
+    }
+
+    /* pip dots */
+    .wt-pips {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 0 4px;
+      background: #111;
+      flex-shrink: 0;
+    }
+    .wt-pip {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #333;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .wt-pip.active { background: #cc0000; }
+
+    /* Copyable prompt block */
+    .prompt-block {
+      position: relative;
+      background: #f0f5ff;
+      border: 1px solid #bed0e8;
+      border-radius: 6px;
+      padding: 9px 10px;
+      margin: 6px 0 2px;
+      font-size: 11.5px;
+      color: #032d60;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      font-family: inherit;
+    }
+    .copy-btn {
+      display: block;
+      margin-top: 7px;
+      background: #0176d3;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+    .copy-btn:hover { background: #0264b8; }
+    .copy-btn.copied { background: #2e844a; }
+
+    /* Notes cell */
+    .note {
+      background: #fffbea;
+      border-left: 3px solid #f4bc25;
+      border-radius: 0 6px 6px 0;
+      padding: 7px 9px;
+      font-size: 12px;
+      color: #5a4500;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+    .note:last-child { margin-bottom: 0; }
+
+    /* Inline quote / SMS bubbles */
+    .sms-bubble {
+      display: inline-block;
+      background: #e8f0fe;
+      border-radius: 12px 12px 12px 2px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-style: italic;
+      color: #032d60;
+      margin: 3px 0;
+    }
+    .sms-bubble.outbound {
+      background: #dcf8c6;
+      border-radius: 12px 12px 2px 12px;
+      color: #1a4d0f;
+    }
+
+    /* Key differentiators footer */
+    .diff-section {
+      margin-top: 36px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .diff-header {
+      background: #032d60;
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .diff-item {
+      padding: 16px 18px;
+      border-right: 1px solid #e8edf3;
+    }
+    .diff-item:last-child { border-right: none; }
+    .diff-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0176d3;
+      line-height: 1;
+    }
+    .diff-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #032d60;
+      margin: 6px 0 4px;
+    }
+    .diff-desc { font-size: 12px; color: #4a5568; line-height: 1.5; }
+
+    /* Todos */
+    .todos {
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .todos-header {
+      background: #f4bc25;
+      color: #3d2c00;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .todos ul { padding: 14px 20px; list-style: none; }
+    .todos li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f4f6f9;
+      font-size: 13px;
+      color: #1a1a2e;
+    }
+    .todos li:last-child { border-bottom: none; }
+    .todos li::before {
+      content: "☐";
+      font-size: 15px;
+      color: #f4bc25;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;text-decoration:none;letter-spacing:0.3px;margin-bottom:14px;">&larr; Back to Hub</a>
+  <h1>Badger Equipment — Marketing Cloud Next Demo Script</h1>
+  <p>"Agents Replacing Agencies" · Slack + Marketing Cloud Next + Agentforce + Data Cloud</p>
+  <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:18px;">
+    <div class="personas" style="margin-top:0;">
+      <div class="persona-card">
+        <strong>Maya Kapoor</strong>
+        <span>Marketing Manager, Badger Equipment — owns the EX210 battery campaign</span>
+      </div>
+      <div class="persona-card">
+        <strong>Dave Edwards</strong>
+        <span>Chief Marketing Officer, Badger Equipment — needs pipeline confidence</span>
+      </div>
+      <div class="persona-card">
+        <strong>Bob</strong>
+        <span>Existing Badger customer, based in Chicago (update profile picture before demo)</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-preview" onclick="openModal(0)">&#9654; Preview</button>
+      <a class="btn-practice" href="https://demo.mysalesforcedemo.com/7e7a5fa5-4541-4090-bfd6-42ab83149f3e" target="_blank">&#9654; Practice</a>
+      <a class="btn-demo" href="https://demo.mysalesforcedemo.com/fa68ca07-b134-4a66-8993-61701f8dac35" target="_blank">&#9654; Demo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 1 — BOOTH OVERVIEW
+  ═══════════════════════════════════════════ -->
+  <div class="scene-header">
+    <span class="scene-badge">Slide 1</span>
+    <h2>The Badger Marketer Journey (Booth Overview)</h2>
+  </div>
+
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          We're showing what a modern marketing team looks like when Marketing Cloud Next, Slack, and  Agentforce work together as a single GTM engine.
+
+
+
+It starts before the campaign even launches — Maya, Badger's marketer, has embedded her agency directly in Slack from day one. No email chains, no version chaos, no briefs lost in someone's inbox. The campaign is on track, the team is aligned, and she has one week left to go live.
+
+
+
+Then a wrinkle. The product spec sheet changes. One week out. Maya wakes up to Slackbot alerting her to the issue — and uses AI to instantly update the campaign plan, realign the agency, and keep everything moving without missing a beat. AI generates a complete campaign refresh in seconds: three personalized emails, intelligent targeting using IoT and warranty data.
+
+
+
+Then we follow Bob, an existing customer, as he receives the campaign, engages over SMS, registers for an event, and every touchpoint flows back into Salesforce for full attribution."
+
+And at the end — a CMO under pressure gets an AI-surfaced insight, shifts budget to the segment that's actually working, and walks into a board meeting ahead of plan.
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Show the journey map slide</span></div>
+        </td>
+        <td><div class="value-prop">Demonstrates the complete marketer journey — from agency collaboration and project management in Slack, through AI-powered campaign generation and intelligent targeting, to seamless customer engagement and full Salesforce attribution — showing how Slack, Marketing Cloud Next, and Agentforce handle real-world pressure as one connected platform.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(0)">
+            <img src="screenshots/00%20-%200%20-%20Journey%20Map.png" alt="00 — Journey Map" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td><div class="note">This is the booth hook — not the demo opener. If they want to see more, move to Slide 2 and start the demo. Keep it under 30 seconds.</div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 2 — MEET MAYA (DEMO OPENER)
+  ═══════════════════════════════════════════ -->
+  <div class="scene-header">
+    <span class="scene-badge">Slide 2</span>
+    <h2>Meet Maya (Demo Opener)</h2>
+  </div>
+
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Meet Maya Kapoor. She's the Marketing Manager at Badger Equipment, and she's eight weeks into launching the EX210 — their new high-capacity battery for heavy equipment fleets. She's got an external agency, a CMO watching the numbers, and a board meeting on the horizon.<br><br>
+          Now, if you've run a campaign with an external agency before — you know what this used to look like. You're in email. The agency is working off a brief from three weeks ago. Feedback from your internal review last week — did it reach the version they're building from? Not the one you're launching. So you're scheduling calls, forwarding chains, waiting on confirmations. The clock is running. The date isn't moving. And none of that is anyone's fault — that's just what happens when your external partners live outside your workflow.<br><br>
+          Maya is about to change all of that. She brought Acme Agency into Slack from day one. And the difference it made — you're about to see it.<br><br>
+          Let's open Slack."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Show Meet Maya slide</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">End with "Let's open Slack" → open Slack</span></div>
+        </td>
+        <td><div class="value-prop">Sets the before-state: agency collaboration pain with email, version drift, feedback loops, and delayed execution. Establishes Maya's approach as different from day one.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(1)">
+            <img src="screenshots/00%20-%201%20-%20Meet%20Maya.png" alt="00 — Meet Maya" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td><div class="note">This is the demo opener. Set the scene before opening Slack. The audience needs to feel the pain of the old way before you show them the new way.</div></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ═══════════════════════════════════════════
+       ACT 1 — SLACK: "THE WRINKLE"
+  ═══════════════════════════════════════════ -->
+  <div class="scene-header">
+    <span class="scene-badge">Act 1</span>
+    <h2>Slack: "The Wrinkle"</h2>
+  </div>
+
+  <!-- Act 1 Step 1 — The Channel: Eight Weeks of Momentum -->
+  <div class="step-label">Step 1 — The Channel: Eight Weeks of Momentum</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Eight weeks ago, Maya kicked off this channel and did one thing differently from the start: she invited Acme Agency in on day one. Not when things got complicated. Not as a last resort. From day one.<br><br>
+          Scroll up through this channel. Eight weeks of campaign work — all of it here. Creative briefs, concept directions, asset reviews, brand compliance, legal sign-off — one cohesive team the whole way through. Sarah and Silva from Acme Agency have been right here alongside Maya, Amira, and Dave. Internal and external, moving as one.<br><br>
+          [Point to a few messages from the agency — week 2 concepts, week 4 asset delivery, week 5 brand review thread — then stop scrolling]<br><br>
+          This is what a well-run campaign looks like when everyone is in the same place. And at the top of the channel — the Campaign Canvas. Target segments, messaging pillars, launch milestones, owners. Not a doc getting emailed around and forked into versions. The single source of truth, always current, and visible to the whole team, including the agency.<br><br>
+          [Open the Campaign Canvas briefly — show it's live and up to date, status is green]<br><br>
+          This team has been firing on all cylinders for eight weeks. We solved the agency problem before the demo even started.<br><br>
+          But there are always wrinkles. And this one arrived overnight."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Open #ext-campaign-ex210-hc-battery-launch</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Scroll through history — point to agency posts</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Stop before reaching bottom</span></div>
+          <div class="click-step"><span class="click-num">4</span><span class="click-text">Open Campaign Canvas — show it's current and green</span></div>
+        </td>
+        <td><div class="value-prop">Slack Connect + Canvas = agency embedded from day one. Single source of truth, no version drift, seamless collaboration across internal and external teams.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(2)">
+            <img src="screenshots/00%20-%202%20-%20External%20Slack%20.png" alt="00 — External Slack" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Show the history — make them feel the momentum. Then pivot: "But there are always wrinkles."</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Act 1 Step 2 — Maya Wakes Up to Slackbot -->
+  <div class="step-label">Step 2 — Maya Wakes Up to Slackbot</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Maya doesn't start her morning in her inbox, or digging through channel notifications. She starts here — with a daily briefing that Slackbot runs automatically. It scans her calendar, her campaigns, her channels, and surfaces what actually needs her attention.<br><br>
+          And this morning, it's calling out something at the top:<br><br>
+          [Show the morning brief — URGENT flag for #ext-campaign-ex210-hc-battery-launch: Marcus Reid (PM) posted at 11:47 PM about the spec sheet change. Dave Edwards replied at 6:14 AM, calling out Maya by name.]<br><br>
+          Slackbot didn't bury this in a wall of notifications. It found it, ranked it, and put it front and center. There are a dozen other things on Maya's plate today — but this is what needs her right now.<br><br>
+          She taps through to the channel."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Switch to Maya's Slackbot DM</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Show morning brief with URGENT flag</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Highlight Marcus's post + Dave's reply</span></div>
+          <div class="click-step"><span class="click-num">4</span><span class="click-text">Maya taps through to the channel</span></div>
+        </td>
+        <td><div class="value-prop">Slackbot as AI triage — surfaces what matters, ranks by urgency, saves time by filtering signal from noise.</div></td>
+        <td>
+          <div class="screenshot-box">
+            <span style="color:#7b8fa6;">Screenshot needed:<br>Maya's Slackbot morning brief</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">This is the "AI knows what you need before you do" moment. Slackbot isn't reactive — it's proactive.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Act 1 Step 3 — The Wrinkle -->
+  <div class="step-label">Step 3 — The Wrinkle</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "There it is. Late last night, Marcus from Product posted in the channel — updated EX210 specs, performance data changed, positioning needs to shift. And Dave Edwards, the CMO, was already in here at 6 AM:<br><br>
+          [Show Dave's message in the channel:]<br><br>
+          '@maya_kapoor I know this isn't what anyone wants to hear a week out. But this is a meaningful product improvement and we need to represent it accurately. You will figure it out — I have full confidence in the team. What do you need from me?'<br><br>
+          The CMO is saying: this matters, I trust you, and the clock is running. And because Acme Agency is right here in this channel — they already saw this too. Same moment as Maya. No forwarding, no 'can you get them on a call.' The whole team is already in the room.<br><br>
+          This might just be possible after all."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Scroll to bottom of #ext-campaign-ex210-hc-battery-launch</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Show Marcus's post (11:47 PM)</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Show Dave Edwards' reply (6:14 AM)</span></div>
+        </td>
+        <td><div class="value-prop">Agency sees the wrinkle at the same moment as the internal team. No delay, no forwarding, instant shared context. The team is already in the room.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(3)">
+            <img src="screenshots/00%20-%203%20-%20Bad%20News.png" alt="00 — Bad News" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Show Marcus's post, then Dave's @mention of Maya. The tension is clear, but so is the solution — everyone's already here.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Act 1 Step 4 — Maya Mobilizes: Slackbot as AI Project Manager -->
+  <div class="step-label">Step 4 — Maya Mobilizes: Slackbot as AI Project Manager</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "[Maya opens Slackbot and types:] 'We need to update the project plan based on the new spec sheet and direction from @Dave Edwards. Launch date is not moving — need to get the team realigned and figure out what still needs to happen before we go live.'<br><br>
+          Maya doesn't send twelve individual messages. She uses Slackbot to update the Campaign Canvas, the Deliverables List, and the Approvals List — everything the team needs to see in one move. Creative revisions, updated approval items, revised timeline. Everyone in the channel sees it at once.<br><br>
+          [Slackbot generates updates to the Canvas and both Lists — presenter note: do NOT accept the suggested changes on stage — decline to preserve the demo org]<br><br>
+          This is Maya acting as the conductor. The agency is already in the room, the Canvas reflects the new reality, and the whole team is mobilized in one move. Acme Agency goes off to work on updated creative assets. Maya turns to the campaign itself."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Maya opens Slackbot</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Type: "We need to update the project plan based on the new spec sheet and direction from @Dave Edwards. Launch date is not moving — need to get the team realigned and figure out what still needs to happen before we go live."</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Slackbot generates updates — DECLINE on stage to preserve demo</span></div>
+        </td>
+        <td><div class="value-prop">Slackbot as AI project manager — updates Canvas, Deliverables List, and Approvals List in one move. Everyone sees it instantly including the agency.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(4)">
+            <img src="screenshots/00%20-%204%20-%20Slackbot.png" alt="00 — Slackbot" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note"><strong>CRITICAL:</strong> Do NOT accept Slackbot's suggested changes on stage. Decline all updates to preserve demo org. A backup Canvas snapshot is available if needed.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Act 1 Step 5 — Transition to Salesforce -->
+  <div class="step-label">Step 5 — Transition to Salesforce</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "The team is moving. Now I need to move the campaign.<br><br>
+          That's where we go next — into Salesforce, where Maya uses AI agents to make the campaign side just as fast. And I want to be upfront about what you're about to see: the brief we generate in the next step isn't a literal step Maya would take — nobody generates a full campaign brief solely from a spec sheet. But it illustrates something real: AI makes a marketer dramatically more efficient when working inside a campaign. The brief is one example. The segment you'll see — AI could generate that. The emails — AI-generated. Same capability, applied across the whole campaign workflow.<br><br>
+          When wrinkles come up, Maya can absorb them. When things are running smooth, she can do more with less. That's the through line.<br><br>
+          Over to Salesforce."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Transition from Slack to Salesforce</span></div>
+        </td>
+        <td><div class="value-prop">Sets expectations for Act 2: AI capabilities demonstrated across campaign workflow (brief, segment, emails).</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(5)">
+            <img src="screenshots/00%20-%20spec%20sheet.png" alt="00 — Spec sheet" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">This is the transparency moment — brief the audience on what they're about to see and why it matters.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ═══════════════════════════════════════════
+       ACT 2 — MARKETING CLOUD NEXT: "THE IMPOSSIBLE, DONE"
+  ═══════════════════════════════════════════ -->
+  <div class="scene-header">
+    <span class="scene-badge">Act 2</span>
+    <h2>Marketing Cloud Next: "The Impossible, Done"</h2>
+  </div>
+
+  <!-- Scene 1 — MAYA -->
+  <div class="scene-header">
+    <span class="scene-badge">Scene 1</span>
+    <h2>Maya — AI-Powered Campaign Creation</h2>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step-label">Step 1 — Upload Spec Sheet &amp; Prompt the Agent</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Maya opens Salesforce and uploads the product spec sheet directly into the platform. She doesn't need to write copy or build anything manually — she just tells the agent what she wants.<br><br>
+          Her prompt covers three things: the campaign goal, the target audience, and the division she's running this for. That's it. She hits submit and lets the agent go to work."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Click the <strong>Agentforce icon</strong> in the top right to open the Agentforce panel</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Click the input at the bottom of the Agentforce panel — this will paste in the prompt:
+            <div class="prompt-block" id="step1-prompt">Help me develop a campaign based on this file: 069KX000004tpGIYAY.
+
+The goal of this campaign is to drive awareness and demand for the product, which is a new product we are now bringing to market.
+
+The ideal audience for this product is the following:
+1. Our high-value customers that have spent at least $5,000 with us in the last year.
+2. Those that have completed service within the last year.
+3. Those that have purchased any agricultural or heavy machinery products.</div>
+          </span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Click the <strong>send button</strong> at the right of the input field — the agent will start thinking</span></div>
+          <div class="click-step"><span class="click-num">4</span><span class="click-text">Click <strong>send a second time</strong> to deliver the message</span></div>
+        </td>
+        <td><div class="value-prop">A marketer with zero copy-writing time can kick off a full campaign from a single file and a plain-language prompt.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(7)">
+            <img src="screenshots/01%20-%20campaign%20brief.png" alt="01 — Campaign brief" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Read the audience criteria aloud as you type them in: $5K+ spend, recent service appt, agri/heavy machinery purchases.</div>
+          <div class="note">Division field: select "Badger Equipment."</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 2a -->
+  <div class="step-label">Step 2a — Review the Generated Segment</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Fast-forward past the agent processing — let's jump into the campaign record it created.<br><br>
+          First thing Maya does is check the segment. Any data we've ingested into the platform can be used for rich audience building, and here the AI used natural language to build this segment directly from what Maya described in her prompt.<br><br>
+          Customers who spent $5K+ in the last two years, or purchased from agricultural or heavy machinery categories, or recently had a service experience. That's exactly what she asked for. She validates it and moves on."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Open the <a href="https://amcr0la.lightning.force.com/lightning/r/Campaign/701KX0000008xg8YAA/view" target="_blank" style="color:#0176d3;">campaign record</a> <em style="color:#7b8fa6;">(favorite this record for easy access later)</em></span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Click into the Segment</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Review criteria, confirm match</span></div>
+          <div class="click-step"><span class="click-num">4</span><span class="click-text">Return to the <a href="https://amcr0la.lightning.force.com/lightning/r/Campaign/701KX0000008xg8YAA/view" target="_blank" style="color:#0176d3;">campaign record</a> <em style="color:#7b8fa6;">(using your favorites dropdown)</em></span></div>
+        </td>
+        <td><div class="value-prop">No query builder. No SQL. Maya described her audience in plain language and the platform built it — using any data in the system.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(8)">
+            <img src="screenshots/02%20-%20Segmentation.png" alt="02 — Segmentation" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Point out that the segment criteria match word-for-word what Maya typed — this lands well.</div>
+          <div class="note">Good moment to say: "This works with whatever data you have in the platform — not just what ships out of the box."</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 2b -->
+  <div class="step-label">Step 2b — Review the Generated Emails</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Now Maya reviews the emails. Remember — when she started, all she had was a spec sheet. The agent translated that file into three on-brand marketing emails.<br><br>
+          She didn't write a single word of copy. She reviews the content, makes any tweaks she needs, and approves.<br><br>
+          From one file and one prompt: a segmented audience and three ready-to-send emails."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Scroll to the Emails section of the campaign record → click the <strong>chevron (›)</strong> on the right of the email row → click <strong>Edit</strong> to open the email</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Review subject line, body, and CTA</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Click the <strong>back button</strong> (top left) → click <strong>Leave</strong> on the modal to return to the campaign</span></div>
+        </td>
+        <td><div class="value-prop">Spec sheet → 3 on-brand emails in minutes. No copywriter, no briefing doc, no back-and-forth with the product team.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(3)">
+            <img src="screenshots/03%20-%20Email.png" alt="03 — Email preview" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Don't over-index on the individual emails — the point is speed and quality, not the specific copy.</div>
+          <div class="note">If the audience asks about brand voice / guardrails, call out that brand guidelines can be configured.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ═══════════════════════════════════════════
+       SCENE 2 — BOB
+  ═══════════════════════════════════════════ -->
+  <div class="scene-header">
+    <span class="scene-badge">Scene 2</span>
+    <h2>Bob — Two-Way SMS Engagement</h2>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step-label">Step 1 — Bob Receives the Email</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Now let's shift to Bob — an existing Badger customer in Chicago. He's a member of the segment Maya just defined. He gets the email, reads through it, and notices a prompt to text a number for more info on Badger products. He's on the go, so he decides to give it a try."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Switch to Bob persona / inbox view</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Show the product launch email in Bob's inbox</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Highlight the SMS CTA / number in the email</span></div>
+        </td>
+        <td><div class="value-prop">The email Maya built reaches exactly the right customer — Bob is in the segment because he fits all the criteria.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(4)">
+            <img src="screenshots/04%20-%20Email.png" alt="04 — Bob's inbox email" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Brief transition — just orient the audience that we're now in the customer's shoes.</div>
+          <div class="note">Can be shown from phone or desktop.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 2 -->
+  <div class="step-label">Step 2 — Bob Texts the Number</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Bob texts the number. A moment later the agent responds with a menu of options — product info, troubleshooting, warranty, booking a meeting, upcoming events.<br><br>
+          This is where it gets interesting. This conversation can go in a lot of different directions depending on what the customer — or your audience — cares about most."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Open SMS window</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Bob texts the number from the email</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Agent responds with menu of options</span></div>
+        </td>
+        <td><div class="value-prop">Two-way SMS — customers can initiate a real conversation on their own terms, from any device, without downloading an app.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(5)">
+            <img src="screenshots/05%20-%20SMS%201.png" alt="05 — SMS initial" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note"><strong>Flexibility note:</strong> Pivot the SMS flow based on the room. Service team? Ask about service. Product focus? Ask about product specs. For this script, Bob wants to find an event.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 3 -->
+  <div class="step-label">Step 3 — Bob Asks About Events</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Bob's interested in the EX210 - High Capacity Battery, but he's very hands-on — he wants to try it before he talks to sales. So he asks about upcoming events in Chicago."
+          <br><br>
+          <span class="sms-bubble outbound">"Does Badger have any upcoming events in Chicago?"</span>
+          <br>
+          "The agent returns a list of local events. There's one in May, but Bob can't make it."
+          <br><br>
+          <span class="sms-bubble outbound">"Do you have anything coming up in August?"</span>
+          <br>
+          "The agent surfaces an August event in Chicago. Bob wants to confirm before committing."
+          <br><br>
+          <span class="sms-bubble outbound">"Will the EX210 - High Capacity Battery be featured at this event?"</span>
+          <br>
+          "The agent confirms it will."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Type: "Does Badger have any upcoming events in Chicago?"</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Wait for agent response (event list)</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Type: "Do you have anything in August?"</span></div>
+          <div class="click-step"><span class="click-num">4</span><span class="click-text">Wait for agent response (August event)</span></div>
+          <div class="click-step"><span class="click-num">5</span><span class="click-text">Type: "Will the EX210 - High Capacity Battery be featured?"</span></div>
+          <div class="click-step"><span class="click-num">6</span><span class="click-text">Wait for confirmation</span></div>
+        </td>
+        <td><div class="value-prop">The agent responds dynamically to whatever the customer asks — pulling from event data, product data, and marketing context in real time. No scripted bot, no keyword matching.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(6)">
+            <img src="screenshots/06%20-%20SMS%202.png" alt="06 — SMS events conversation" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Give the agent a beat to respond between each message — don't rush the pauses.</div>
+          <div class="note">The May-to-August sequence shows the agent handles follow-up context, not just isolated questions.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 4 -->
+  <div class="step-label">Step 4 — Bob Registers</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Bob's sold. He wants to register."
+          <br><br>
+          <span class="sms-bubble outbound">"I would like to register."</span>
+          <br>
+          "The agent sends him a personalized registration link. He clicks through to the event landing page, fills out his information, and registers."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Type: "I would like to register."</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Agent sends registration link</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Click link → event landing page</span></div>
+          <div class="click-step"><span class="click-num">4</span><span class="click-text">Fill out registration form</span></div>
+          <div class="click-step"><span class="click-num">5</span><span class="click-text">Submit → show confirmation</span></div>
+        </td>
+        <td><div class="value-prop">From an email to a registration in a single SMS thread — no app, no login, no friction. The customer went from awareness to action in minutes.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(7)">
+            <img src="screenshots/07%20-%20Landing%20Page.png" alt="07 — Landing Page" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Show the confirmation message in the SMS thread after registration — closes the loop for the audience.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Step 5 -->
+  <div class="step-label">Step 5 — Back in Salesforce: Close the Loop</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Campaign data flows back to Salesforce. Now let's see what happened four weeks later. Back to Slack."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Navigate to Campaign record (August event)</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Open Campaign Members — show Bob's registration</span></div>
+        </td>
+        <td><div class="value-prop">Every customer interaction — email open, SMS conversation, event registration — is captured and attributed in Salesforce. Complete funnel visibility in one place.</div></td>
+        <td>
+          <div class="screenshot-box has-screenshot" onclick="openModal(8)">
+            <img src="screenshots/08%20-%20Campaign%20Members.png" alt="08 — Campaign Members" />
+            <span class="expand-hint">click to expand</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">This is the transition moment to Act 3 — campaign launched, now we jump four weeks post-launch to see Dave Edwards reacting to performance.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ═══════════════════════════════════════════
+       ACT 3 — SLACK: "FOUR WEEKS LATER"
+  ═══════════════════════════════════════════ -->
+  <div class="scene-header">
+    <span class="scene-badge">Act 3</span>
+    <h2>Slack: "Four Weeks Later"</h2>
+  </div>
+
+  <!-- Act 3 Step 1 — The @mention: Jordan Flags the Problem -->
+  <div class="step-label">Step 1 — The @mention: Jordan Flags the Problem</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Dave isn't micromanaging this channel. He doesn't see every message. But he has notifications set for direct mentions — and one just came in.<br><br>
+          Jordan, the campaign's media and operations lead, posted this morning:<br><br>
+          '@dave_edwards — wanted to flag that we're tracking below Q2 target heading into the board meeting. We may need to look at increasing the paid media budget to close the gap. Happy to walk through the numbers if helpful.'<br><br>
+          Jordan's instinct is understandable. We're behind, board meeting is close, pull the most obvious lever. But before Dave approves anything, he wants to understand what's actually driving the underperformance. More spend on the wrong audience doesn't fix a targeting problem.<br><br>
+          He turns to Slackbot with one question."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Open Slack as Dave Edwards</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Show notification badge on #ext-campaign-ex210-hc-battery-launch</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Open channel → show Jordan's @mention of Dave</span></div>
+        </td>
+        <td><div class="value-prop">@mention notifications ensure Dave sees what matters without having to watch every message. Slack filters signal from noise.</div></td>
+        <td>
+          <div class="screenshot-box">
+            <span style="color:#7b8fa6;">Screenshot needed:<br>Jordan's message @mentioning Dave</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">We are now FOUR WEEKS post-launch. All numbers are post-launch signals, not projections. Dave Edwards is the primary persona for all of Act 3.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Act 3 Step 2 — Slackbot: One Question, Three Insights -->
+  <div class="step-label">Step 2 — Slackbot: One Question, Three Insights</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "[Open Slackbot as Dave → Dave types:] 'What's driving the underperformance on the EX210 campaign?'<br><br>
+          He doesn't ask for a dashboard. He asks a question. And Slackbot doesn't give him a list of metrics — it gives him a story.<br><br>
+          [Show Slackbot response — three findings displayed cleanly:]<br><br>
+          'Here's what the data shows:<br><br>
+          1. <strong>Geographic concentration</strong>: 58% of conversions are coming from Gulf Coast, Upper Midwest, and Western Canada — high freeze-thaw climates where the EX210's cold-weather architecture is the actual purchase driver. A third of current ad spend is pointed at the Southeast, where that message doesn't land the same way.<br><br>
+          2. <strong>Content resonance</strong>: The email with subject line "Before your battery fails, before a service call" is converting at 3× the product announcement version. Fear of downtime is the driver — not specs.<br><br>
+          3. <strong>Warranty expiration</strong>: 340 accounts hit warranty expiration in the next 90 days. They haven't been contacted. They're converting at 4× baseline when reached.<br><br>
+          Recommended action: Shift spend toward Gulf Coast, Upper Midwest, and Western Canada. Prioritize downtime-fear messaging. Activate the warranty-expiration segment immediately.'<br><br>
+          The answer isn't more budget. It's better targeting. And now Dave has the receipts.<br><br>
+          'This isn't a dashboard. This is the entire GTM engine — IoT signals, campaign data, warranty records, engagement history — unified and answerable in plain language. One question. Thirty seconds. Three decisions.'"
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Open Slackbot as Dave</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Type: "What's driving the underperformance on the EX210 campaign?"</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Show Slackbot response — three insights + recommendation</span></div>
+        </td>
+        <td><div class="value-prop">Data 360 + Slackbot = unified customer profile answerable in plain language. The entire GTM engine — IoT, warranty, campaign data — surfaces insights in seconds, not dashboards.</div></td>
+        <td>
+          <div class="screenshot-box">
+            <span style="color:#7b8fa6;">Screenshot needed:<br>Slackbot response with 3 insights</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">Optional one-sentence Data 360 talk track: "Slackbot can answer that question because Data 360 has already resolved every warranty claim, IoT signal, and sales interaction into a single unified customer profile."</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Act 3 Step 3 — Dave Activates the Team -->
+  <div class="step-label">Step 3 — Dave Activates the Team</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "[Dave goes back to #ext-campaign-ex210-hc-battery-launch and replies to Jordan's message in thread:]<br><br>
+          'Thanks for flagging Jordan — dug into it and I think we have a better path than a budget increase. Slackbot surfaced three signals: we're over-indexed on the Southeast when 58% of conversions are coming from freeze-thaw markets, our downtime-fear email is converting at 3× the announcement version, and we have 340 warm warranty accounts we haven't touched yet. @maya_kapoor let's activate these this week. @acme_agency — can you prioritize a cold-weather creative cut? @priya_singh let's get the warranty-expiration segment live by Thursday. This is the playbook.'<br><br>
+          One message. The whole team — internal and agency — aligned in seconds. No meeting scheduled. No email chain started. The insight became a directive, and the directive landed where the work already lives.<br><br>
+          [Point to the channel — Maya, Acme Agency, Priya all tagged. The thread is the brief.]<br><br>
+          [Transition card: 'Three weeks later.']"
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Dave goes back to #ext-campaign-ex210-hc-battery-launch</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Reply to Jordan's message in thread</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Show Dave's message tagging @maya_kapoor, @acme_agency, @priya_singh</span></div>
+        </td>
+        <td><div class="value-prop">Insight → decision → activation — all in one channel, visible to internal and external teams simultaneously. No meeting, no email chain, no delay.</div></td>
+        <td>
+          <div class="screenshot-box">
+            <span style="color:#7b8fa6;">Screenshot needed:<br>Dave's reply with @mentions</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">One message. The whole team — internal AND external — mobilized. The agency sees the directive at the same moment as the internal team.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Act 3 Step 4 — Everything Is Green -->
+  <div class="step-label">Step 4 — Everything Is Green (Three Weeks Later)</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "[Three weeks later. Open Slackbot as Dave → Dave types:] 'How's the EX210 campaign tracking?'<br><br>
+          [Slackbot responds:]<br><br>
+          'Campaign is now tracking 14% ahead of Q2 target. Gulf Coast and Upper Midwest pipeline up 41%. Warranty-expiration segment converting at 4.2× baseline — 218 of 340 accounts engaged. Cold-weather creative from Acme Agency is the top-performing asset across all channels. Board meeting is tomorrow.'<br><br>
+          The anxiety is gone. Now he has a story."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Open Slackbot as Dave</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Type: "How's the EX210 campaign tracking?"</span></div>
+          <div class="click-step"><span class="click-num">3</span><span class="click-text">Show Slackbot response — campaign 14% ahead of target</span></div>
+        </td>
+        <td><div class="value-prop">Real-time campaign intelligence — no dashboard login, no report request. Ask a question, get a story backed by data.</div></td>
+        <td>
+          <div class="screenshot-box">
+            <span style="color:#7b8fa6;">Screenshot needed:<br>Slackbot "everything is green" response</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">The anxiety is gone. The wrinkle became a win. This is the payoff moment.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Act 3 Step 5 — Draft the Board Talking Points -->
+  <div class="step-label">Step 5 — Draft the Board Talking Points</div>
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "[Dave types:] 'Draft my board talking points on the EX210 launch.'<br><br>
+          [Slackbot generates:]<br><br>
+          'EX210 - High Capacity Battery Launch — Board Update<br><br>
+          Campaign is 14% ahead of Q2 target. Key drivers: geographic targeting shift to high freeze-thaw markets (+41% pipeline), downtime-fear messaging outperforming at 3×, and activation of 340 warranty-expiration accounts converting at 4×. Mid-campaign pivot — informed by AI-generated insights — turned a below-target launch into an overperforming one. Acme Agency executed creative refresh in under 48 hours. Full attribution report available.'<br><br>
+          He didn't write that. He didn't pull a single report. He asked a question, activated his team in one message, and walked into the boardroom ready.<br><br>
+          That's not a better dashboard. That's a closed loop between signal and decision."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Dave types: "Draft my board talking points on the EX210 launch."</span></div>
+          <div class="click-step"><span class="click-num">2</span><span class="click-text">Show Slackbot-generated board talking points</span></div>
+        </td>
+        <td><div class="value-prop">AI-generated board talking points — from raw signal to executive narrative in seconds. Slackbot becomes the CMO's chief of staff.</div></td>
+        <td>
+          <div class="screenshot-box">
+            <span style="color:#7b8fa6;">Screenshot needed:<br>Slackbot board talking points</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">This is the final payoff. Signal → insight → decision → execution → board narrative. The whole arc, closed loop.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ═══════════════════════════════════════════
+       CLOSE
+  ═══════════════════════════════════════════ -->
+  <div class="scene-header">
+    <span class="scene-badge">Close</span>
+    <h2>The Through Line</h2>
+  </div>
+
+  <table class="script-table">
+    <thead>
+      <tr>
+        <th class="col-talk">Talk Track</th>
+        <th class="col-click">Click Path</th>
+        <th class="col-value">Value Prop</th>
+        <th class="col-screenshot">Screenshot</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="talk-track">
+          "Remember where we started?<br><br>
+          Eight weeks ago Maya built a campaign the right way — agency in the channel from day one, everyone moving together. A week before launch, the spec sheet changed. The date didn't move. Slackbot helped her wake up to the problem, mobilize the team, and get to Salesforce in one motion. The campaign went live.<br><br>
+          Four weeks later, the numbers were behind. Jordan flagged it. Dave asked one question. Three insights surfaced. He activated the whole team — including the agency — in a single channel message. Three weeks after that, the campaign is 14% ahead of target and Dave is walking into the boardroom with talking points Slackbot drafted in thirty seconds.<br><br>
+          The question the board is always asking isn't going away: what did marketing actually generate?<br><br>
+          The CMOs who can answer it — confidently, in real time — aren't the ones with better dashboards. They're the ones who closed the loop between signal and decision.<br><br>
+          Signal surfaces early. Decisions happen faster. Execution stays aligned. Not more tools — a go-to-market engine that actually runs together."
+        </td>
+        <td>
+          <div class="click-step"><span class="click-num">1</span><span class="click-text">Verbal close — no clicks needed</span></div>
+        </td>
+        <td><div class="value-prop">The through line: embedded agency collaboration, AI-powered campaign execution, real-time intelligence, and closed-loop decision-making. Signal → decision → action → attribution.</div></td>
+        <td>
+          <div class="screenshot-box">
+            <span style="color:#7b8fa6;">Optional: Journey map slide</span>
+          </div>
+        </td>
+        <td>
+          <div class="note">This is the bow. Remind them of the journey, call back to where we started, and land the value prop: closed loop between signal and decision.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ═══════════════════════════════════════════
+       KEY DIFFERENTIATORS
+  ═══════════════════════════════════════════ -->
+  <div class="diff-section">
+    <div class="diff-header">Key Differentiators to Reinforce</div>
+    <div class="diff-grid">
+      <div class="diff-item">
+        <div class="diff-num">01</div>
+        <div class="diff-title">✨ AI Campaign Generation from a Spec Sheet</div>
+        <div class="diff-desc">Spec sheet → campaign brief, segment, and 3 on-brand emails from a single prompt. No copywriter, no briefing doc.</div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">02</div>
+        <div class="diff-title">👥 Natural Language Audience Segmentation</div>
+        <div class="diff-desc">Using any ingested data — IoT signals, warranty status, account type. No query builder, just describe the audience.</div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">03</div>
+        <div class="diff-title">✉️ Automated, On-Brand Content</div>
+        <div class="diff-desc">3 emails from one prompt. What would take an agency 3 weeks takes AI 3 minutes.</div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">04</div>
+        <div class="diff-title">📱 Two-Way SMS with Intelligent Agent</div>
+        <div class="diff-desc">Dynamic, conversational, personalized. Real conversations, not scripted keywords. Bob went from email to registered in one SMS thread.</div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">05</div>
+        <div class="diff-title">📊 Campaign Intelligence Agent</div>
+        <div class="diff-desc">Turns performance signal into spend recommendations. Dave asked one question, got three insights, and activated the team in one message.</div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">06</div>
+        <div class="diff-title">💬 Slack as the GTM Operating Layer</div>
+        <div class="diff-desc">Channel, Canvas, Lists, Connect, Search, Slackbot. Agency embedded from day one, no email, no version chaos.</div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">07</div>
+        <div class="diff-title">🔗 Data 360 as the Connective Tissue</div>
+        <div class="diff-desc">One unified customer profile powers every answer. IoT signals, warranty records, campaign data, sales interactions — all queryable in plain language.</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       TO-DOS
+  ═══════════════════════════════════════════ -->
+  <div class="todos">
+    <div class="todos-header">Demo To-Dos / Open Items</div>
+    <ul>
+      <li>Update Bob's profile picture</li>
+      <li>Build out campaign analytics view for the August event</li>
+      <li>Confirm which demo data is visible in Campaign Members before presenting</li>
+      <li>Decide on AE talking points — SE angle is clear, commercial framing for AEs needs more thought</li>
+    </ul>
+  </div>
+
+</main>
+
+<!-- ── Walkthrough modal ── -->
+<div class="wt-overlay" id="wt-modal">
+  <div class="wt-topbar">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLAAAAIoCAYAAAB5xBLbAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAABLCgAwAEAAAAAQAAAigAAAAARMQ5nQAAAAlwSFlzAAALEwAACxMBAJqcGAAAQABJREFUeAHs3QecVOXV+PGHtsAudelNekfpXZSiiCgCgtHYYokx0RjLa16N/o0kMSaaKL5WQIoiikoTkaI0AelNytJhl96WpSx1af9zbhyy4JaZnTtzy/zu53OZ2Zlbnud7h92ZM+c5jzEsCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggIDnBPJ5rsU0GAEEEEAAAQQQsEFg1apV5Y8cOfJnWX9RqFChgz179mxsw2E5BAIIIIAAAggggEAEBApG4JgcEgEEEEAAAQQQcKVAUlJS3OHDh589evTor5ctW1bz3LlzVjvj4+MTXdlgGoUAAggggAACCCBgCZCBxQsBAQQQQAABBHwvsGjRop4StHpp//79rU+dOlUgqw43a9asW9u2bWdl9RyPIYAAAggggAACCDgrQAaWs/6cHQEEEEAAAQQiJPDDDz9UPnv27Oupqam9ZbhgsdxOI4GtO2UbAli5QfE8AggggAACCCDggAABLAfQOSUCCCCAAAIIRE5g3rx59x07duzFjRs31g8MEQzmbBLAah/MdmyDAAIIIIAAAgggEH0BAljRN+eMCCCAAAIIIGCzwIwZMyrky5fvzQMHDvRdt25d0bwcXgJY1fOyH/sggAAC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kG+B008/ffWGDRuOat269brGWqpEl82YMaOxWWreI4FVI8EzAghULEACq2JCCkAAAQQQQAABBBBAAAEE8iFw9tlnz1SC6jNNtebVV1+1qqqqpmbroLLaNTUT7yOAAAKlCJDAKkWJeRBAAAEEEEAAAQQQQACBgggoifWgLiW8pbHmrl271tylhCVMHUqYh1kQQACBJgVIYDVJxAwIIIAAAggggAACCCCAQLEE3nrrrQvbtWv3cmOtfu211xp7m/cQQAABrwIksLxyUhgCCCCAAAIIIIAAAgggEL+ABnXfuGbNmhEtW7Zc31Br5s+fbytWrGjo7ZrXO9X8wTMCCCBQiQAJrEr0WBYBBBBAAAEEEEAAAQQQyKnA+eef764RPL+x5s2cObOxt917bZqagfcRQACBUgRIYJWixDwIIIAAAggggAACCCCAQAEFzjnnnJ+1bdv2yYaaXkICq6FFeR0BBBBolgAJrGZxMTMCCCCAAAIIIIAAAgggUCyB9evXf1GXEq6rr9XLli2zJUuW1PdWzWtN3qqwZkaeEUAAgcYESGA1psN7CCCAAAIIIIAAAggggEDBBc4999w5mzZtuqQhBg343tBb7vWVjb3JewgggECpAiSwSpViPgQQQAABBBBAAAEEEECgoAILFiy4pU2bNs/X1/zZs2fX9zKvIYAAAl4FSGB55aQwBBBAAAEEEEAAAQQQQCB/Aror4aYNGzac3qJFi811W/f+++/b6tWr675c8/8mb1NYMyPPCCCAQGMCJLAa0+E9BBBAAAEEEEAAAQQQQACBagFdSvhi69at76yPY968efW9vFYJr031vcFrCCCAQHMFSGA1V4z5EUAAAQQQQAABBBBAAIHiCnxLA7qvqdv8BhJYi+vOx/8RQACBcgVIYJUrx3IIIIAAAggggAACCCCAQMEEzjrrrPc0oPsVdZutMbLqvuT+v6i+F3kNAQQQKEeABFY5aiyDAAIIIIAAAggggAACCBRUoEePHj/SpYTzazd/zZo1tmrVqtovub/pgVVXhP8jgEDZAiSwyqZjQQQQQAABBBBAAAEEEECgeAKjRo1aX1VV9e26LV+4cGHdl96r+wL/RwABBMoVIIFVrhzLIYAAAggggAACCCCAAAIFFejevfvd6oU1u3bzFy362BWDb9V+n78RQACBSgRIYFWix7IIIIAAAggggAACCCCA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QAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAAB+GGmhwAAAidJREFUBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEKhZoUXEJZRYwZcqUo8pclMUQQAABBBBAAAEEEEAAAQQQQAABBDIQOOigg57IoFprnUWlrs4WLVpMyKpu6kUAAQQQQAABBBBAAAEEEEAAAQQQKEsgk85QLcsKlYUQQAABBBBAAAEEEEAAAQQQQAABBBBISYAEVkrQVIMAAggggAACCCCAAAIIIIAAAgggUJ4ACazy3FgKAQQQQAABBBBAAAEEEEAAAQQQQCAlARJYKUFTDQIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCAQgsD/B1RkF9PdMi4VAAAAAElFTkSuQmCC" alt="Badger Equipment" style="height:44px; width:auto; flex-shrink:0;" />
+    <span class="wt-step-label" id="wt-step-label" style="position:absolute; left:0; right:0; text-align:center; pointer-events:none;"></span>
+    <div style="display:flex; align-items:center; gap:16px; flex-shrink:0;">
+      <span class="wt-counter" id="wt-counter"></span>
+      <button class="wt-close" id="wt-close-btn">&times;</button>
+    </div>
+  </div>
+  <div class="wt-top">
+    <div class="wt-img-wrap">
+      <button class="wt-arrow prev" id="wt-prev">&#8249;</button>
+      <img id="wt-img" src="" alt="" style="display:none;" />
+      <div class="wt-img-placeholder" id="wt-placeholder">No screenshot yet</div>
+      <button class="wt-arrow next" id="wt-next">&#8250;</button>
+    </div>
+    <div class="wt-col-right">
+      <div class="wt-col talk">
+        <div class="wt-col-label">Story</div>
+        <div class="wt-col-body" id="wt-talk"></div>
+      </div>
+      <div class="wt-col value">
+        <div class="wt-col-label">Value</div>
+        <div class="wt-col-body" id="wt-value"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wt-pips" id="wt-pips"></div>
+</div>
+
+<script>
+  /* ── Step data ── */
+  const STEPS = [
+    {
+      label: 'Overview – The Complete Marketer Journey',
+      img: 'screenshots/00%20-%200%20-%20Journey%20Map.png',
+      talk: 'Every marketer has lived this: eight weeks of work, the campaign is on track, and then product makes a change. One week before launch. And your agency? Stuck in email, two versions behind and missing context.<br><br>It starts before the campaign even launches — Maya, Badger\'s marketer, has embedded her agency directly in Slack from day one. No email chains, no version chaos, no briefs lost in someone\'s inbox. The campaign is on track, the team is aligned, and she has one week left to go live.<br><br>Then a wrinkle. The product spec sheet changes. One week out. Maya wakes up to Slackbot alerting her to the issue — and uses AI to instantly update the campaign plan, realign the agency, and keep everything moving without missing a beat. AI generates a complete campaign refresh in seconds: three personalized emails, intelligent targeting using IoT and warranty data.<br><br>Next we follow Bob, an existing customer, as he receives the campaign, engages over SMS, registers for an event, and every touchpoint flows back into Salesforce for full attribution.<br><br>And at the end — a CMO under pressure gets an AI-surfaced insight, shifts budget to the segment that\'s actually working, and walks into a board meeting ahead of plan.',
+      click: '<b>1.</b> Show the journey map slide',
+      value: 'Demonstrates the complete marketer journey — from agency collaboration and project management in Slack, through AI-powered campaign generation and intelligent targeting, to seamless customer engagement and full Salesforce attribution — showing how Slack, Marketing Cloud Next, and Agentforce handle real-world pressure as one connected platform.'
+    },
+    {
+      label: 'Marketer – Meet Maya',
+      img: 'screenshots/00%20-%201%20-%20Meet%20Maya.png',
+      talk: 'Maya is Badger Equipment\'s Marketing Manager, leading the launch of the new EX210 High-Capacity Battery. She\'s running the campaign with an external agency and a CMO who has a board meeting on the horizon — and needs this launch to perform.<br><br>Now, if you\'ve run a campaign with an external agency before — you know what this looks like. You\'re in email. The agency is working off a brief from three weeks ago. Feedback from your internal review last week — did it reach the version they\'re building from? Not the one you\'re launching. So you\'re scheduling calls, forwarding chains, waiting on confirmations. The clock is running. The date isn\'t moving. And none of that is anyone\'s fault — that\'s just what happens when your external partners live outside your workflow.<br><br>Maya is about to change all of that. She brought Acme Agency into Slack from day one. Let\'s see the difference it makes.',
+      click: '<b>1.</b> Show Meet Maya slide<br><b>2.</b> End with "Let\'s open Slack" → open Slack',
+      value: 'Establishes the universal agency collaboration pain — email, version drift, and broken feedback loops — and positions Maya\'s approach as the contrast. The audience leans in because they\'ve felt this before the demo even starts.'
+    },
+    {
+      label: 'Marketer – Agency Embedded from Day One',
+      img: 'screenshots/00%20-%202%20-%20External%20Slack%20.png',
+      talk: 'Maya kicked off this channel and did one thing differently from the start: she invited Acme Agency in on day one. Not when things got complicated. Not as a last resort. From day one.<br><br>Weeks of campaign work — creative briefs, concept directions, asset reviews, brand compliance, legal sign-off — all of it here. With one cohesive team the whole way through. Sarah and Silva from Acme Agency right here alongside Maya and Amira. Internal and external, moving as one.<br><br>This is what a well-run campaign looks like when everyone is in the same place. And at the top of the channel — the Campaign Canvas. Target segments, messaging pillars, launch milestones, owners. Not a doc getting emailed around and forked into versions. The single source of truth, always current, and visible to the whole team, including the agency.<br><br>The team has been firing on all cylinders. We solved the agency problem before the demo even started.<br><br>But there are always wrinkles. And this one arrived overnight.',
+      click: '<b>1.</b> Open #ext-campaign-ex210-hc-battery-launch<br><b>2.</b> Scroll through history — point to agency posts<br><b>3.</b> Stop before reaching bottom<br><b>4.</b> Open Campaign Canvas — show it\'s current and green',
+      value: 'Slack Connect + Canvas = agency embedded from day one. Single source of truth, no version drift, seamless collaboration across internal and external teams.'
+    },
+    {
+      label: 'Marketer – AI Surfaces the Crisis',
+      img: 'screenshots/00%20-%202.5%20-%20Morning%20Brief%20.png',
+      talk: 'There it is. The product manager posted last night — the spec sheet is changing. One week before launch. And Maya\'s CMO is active on the thread<br><br>Now — Maya is managing many campaigns. She has agency deliverables, approvals, meetings, and a full day ahead of her. This message came in overnight. In a busy channel. It could have easily been buried under everything else she woke up to.<br><br>But it wasn\'t. Because Maya doesn\'t start her morning in her inbox or digging through notifications. Slackbot runs a daily briefing automatically — scanning her calendar, her campaigns, her channels — and prioritizing what actually needs her attention. Not everything. The right things.<br><br>This was at the top. Flagged. Waiting for her. She didn\'t have to find it. Slackbot found it for her.',
+      click: '<b>1.</b> Switch to Maya\'s Slackbot DM<br><b>2.</b> Show morning brief with URGENT flag<br><b>3.</b> Highlight Marcus\'s post + Dave\'s reply<br><b>4.</b> Maya taps through to the channel',
+      value: 'Slackbot as AI triage — scans across calendar, campaigns, and channels to surface what matters most, so nothing critical gets buried in the noise.'
+    },
+    {
+      label: 'Marketer – The Impossible Ask',
+      img: 'screenshots/00%20-%203%20-%20Bad%20News.png',
+      talk: 'Maya drills into the thread for more details.<br><br>The CMO\'s message is clear — this isn\'t a suggestion. The spec change is happening, the campaign needs to reflect it, and the clock is still running. In the old world, this ask — one week out — would have been impossible.<br><br>Maya would be on the phone with the agency, forwarding context, scheduling a re-brief, and manually updating every plan, brief, and approval queue. That\'s days of coordination before anyone does any actual work.<br><br>But Maya has built her campaign the right way from day one. The agency is already in the channel. The team is already aligned. And with native AI across Slack and Salesforce, she\'s about to mobilize everyone — internal and external — in minutes.<br><br>This might just be possible after all. Maya quickly responds to Dave to let him know she\'s on it.',
+      click: '<b>1.</b> Scroll to bottom of #ext-campaign-ex210-hc-battery-launch<br><b>2.</b> Show Marcus\'s post (11:47 PM)<br><b>3.</b> Show Dave Edwards\' reply (6:14 AM)',
+      value: 'Maya\'s preparation meets AI orchestration. The audience sees that the payoff isn\'t just the technology — it\'s a marketer who set herself up to use it. Sets up everything they\'re about to see without giving it away.'
+    },
+    {
+      label: 'Marketer – One Prompt Mobilizes the Team',
+      img: 'screenshots/00%20-%204%20-%20Slackbot.png',
+      talk: 'Maya opens Slackbot and tells it to update the campaign plan based on the spec change and Dave\'s direction. Slackbot pulls the context and gets to work.<br><br>She doesn\'t send twelve individual messages. One prompt. And watch what happens.<br><br>The Campaign Canvas flips from green to at risk. The Deliverables and Approvals Lists update — and everyone with an assigned item gets notified directly. Internal team and Acme Agency, all in one move.<br><br>This is Maya acting as the conductor. Acme Agency goes off to work on updated creative. Maya turns to the campaign itself.',
+      click: '<b>1.</b> Maya opens Slackbot<br><b>2.</b> Type: "We need to update the project plan based on the new spec sheet and direction from @Dave Edwards. Launch date is not moving — need to get the team realigned and figure out what still needs to happen before we go live."<br><b>3.</b> Slackbot generates updates — DECLINE on stage to preserve demo',
+      value: 'Slackbot as AI project manager — one prompt updates the Canvas, Deliverables, and Approvals across the full extended team. Assigned items trigger direct notifications so nothing gets missed.'
+    },
+    {
+      label: 'Marketer – Transitioning to Campaign Build',
+      img: 'screenshots/00%20-%20spec%20sheet.png',
+      talk: 'Maya manages her campaign in Salesforce. She needs it to reflect the new direction.<br><br>Maya uses AI agents to make the campaign side just as fast. And I want to be upfront about what you\'re about to see: the brief we generate in the next step isn\'t a literal step Maya would take — nobody generates a full campaign brief solely from a spec sheet. But it illustrates something real: AI makes a marketer dramatically more efficient when working inside a campaign. The brief is one example. The segment you\'ll see — AI could generate that. The emails — AI-generated. Same capability, applied across the whole campaign workflow.<br><br>When wrinkles come up, Maya can absorb them. When things are running smooth, she can do more with less. That\'s the through line.',
+      click: '<b>1.</b> Transition from Slack to Salesforce',
+      value: 'AI generates the brief, the segment, and the email content — end to end. One marketer, moving at the speed of thought.'
+    },
+    {
+      label: 'Marketer – AI Generates the Campaign',
+      img: 'screenshots/01%20-%20campaign%20brief.png',
+      talk: 'Maya is now in Salesforce. She invokes Agentforce directly — telling it to update the campaign based on the new product direction.<br><br>The agent acknowledges and gets to work. The updates are already there.<br><br>She didn\'t fill out a form or brief a team. She said what she needed. The agent did the rest.',
+      click: '<b>1.</b> Stay in Slack → Maya opens the spec sheet in #badger-battery-launch<br><b>2.</b> Maya types: "Create a campaign in Marketing Cloud from this spec sheet for our EX210 - High Capacity Battery launch."<br><b>3.</b> Agent acknowledges → swipe to Salesforce',
+      value: 'Campaign updates driven by Agentforce in Salesforce. No forms, no manual updates. Just a prompt and the agent handles the rest.'
+    },
+    {
+      label: 'Marketer – Intelligent Segmentation',
+      img: 'screenshots/02%20-%20Segmentation.png',
+      talk: 'Here\'s the campaign. Maya reviews the AI-generated audience segment — three filters, unified across the enterprise in real time.<br><br>Asset Health Score < 40 — IoT data showing early battery wear. Before failure, before a service call.<br>Warranty Status = Active — customers Badger is financially exposed to. Warranty replacements they\'d have to pay out.<br>Account Type = Enterprise or Mid-Market — enterprise for fleet multiplier, mid-market for volume.<br><br>Maya isn\'t marketing to everyone who owns Badger equipment. She\'s finding the customers where a failing battery is already a liability — for them and for Badger — and getting there first.<br><br>This segment couldn\'t exist without a complete picture of the customer. Asset health from IoT, warranty exposure from service data, account profile from CRM — unified in Data360, available in real time. A future warranty claim flipped from a cost center into a revenue opportunity.',
+      click: '<b>1.</b> Open the EX210 - High Capacity Battery Product Launch Campaign in Salesforce<br><b>2.</b> Review the AI-generated audience segment filters',
+      value: 'AI-generated segment powered by Data360 — unifying IoT, warranty, and CRM data across the enterprise in real time. Turns a fragmented customer picture into a proactive revenue opportunity.'
+    },
+    {
+      label: 'Marketer – Reviewing AI-Generated Content',
+      img: 'screenshots/03%20-%20Email.png',
+      talk: 'Agentforce also generated the campaign content. Three emails — audience-aware, on-brand, and ready to edit.<br><br>This is the same capability that\'s been running the whole time. The brief, the segment, the emails — AI generating campaign-ready outputs at every step. Whatever changes, whatever gets thrown at Maya — the answer is the same.<br><br>The agency would have taken weeks to turn around creative from a new brief. With AI, that timeline collapses. More time for strategy. Less time waiting on execution.',
+      click: '<b>1.</b> Open AI-generated emails in the campaign<br><b>2.</b> Review subject line, body, and CTA',
+      value: 'AI-generated email content — audience-aware and on-brand. The same capability across brief, segment, and emails. What used to take weeks now takes minutes — freeing the marketer to focus on what actually moves the business.'
+    },
+    {
+      label: 'Customer – Meet Bob',
+      img: 'screenshots/03.5%20-%20Meet%20Bob.png',
+      talk: 'The campaign is built. The emails are out. Now let\'s step out of Maya\'s shoes for a moment — and into Bob\'s.<br><br>Bob is an existing Badger customer in Chicago. He\'s in Maya\'s segment — active warranty, early wear signals on his fleet. He doesn\'t know any of that. He just got an email.<br><br>This is what the campaign looks like from the other side.',
+      click: '<b>1.</b> Transition to customer perspective',
+      value: 'Shifts perspective from marketer to customer — shows the full journey from campaign send to SMS engagement to event registration, and how every touchpoint flows back into Salesforce.'
+    },
+    {
+      label: 'Customer – Personalized Email Arrives',
+      img: 'screenshots/04%20-%20Email.png',
+      talk: 'Bob gets the email. It lands at the right moment — his fleet has been running hard and he\'s been thinking about maintenance costs. The subject line catches him. He reads it.<br><br>At the bottom — a number he can text to learn more. Bob texts it.',
+      click: '<b>1.</b> Show Bob receives email<br><b>2.</b> Highlight the SMS CTA in the email',
+      value: 'The right message, to the right customer, at the right time. Bob is in the segment because he fits every filter — and the email reflects that. The CTA opens the next chapter of his journey.'
+    },
+    {
+      label: 'Customer – SMS Conversation',
+      img: 'screenshots/06%20-%20SMS%202.png',
+      talk: 'Bob texts the number. He\'s interested but not ready to talk to sales — he wants to see the product first.<br><br>He asks about upcoming events in Chicago. The agent responds with options. The May event doesn\'t work for him — he asks if there are any events in August. The agent finds one. He asks if the EX210 will be featured. The agent confirms it will.<br><br>Three questions. Three real answers. No form, no rep, no wait. The agent is pulling from event data, product data, and marketing context — and responding to whatever Bob asks, in real time.',
+      click: '<b>1.</b> Bob texts the number<br><b>2.</b> Type: "Does Badger have any upcoming events in Chicago?"<br><b>3.</b> Type: "Do you have anything coming up in August?"<br><b>4.</b> Type: "Will the EX210 - High Capacity Battery be featured at this event?"',
+      value: 'Two-way SMS with an intelligent agent — dynamic, conversational, and personalized. The agent responds to whatever the customer asks, pulling from event data, product data, and marketing context in real time.'
+    },
+    {
+      label: 'Customer – Event Registration',
+      img: 'screenshots/07%20-%20Landing%20Page.png',
+      talk: 'He wants to register:<br><br>"I would like to register."<br><br>The agent sends him a personalized registration link. He clicks through to the event landing page, fills out his information, and registers. From awareness to registration in a single SMS thread.',
+      click: '<b>1.</b> Type: "I would like to register."<br><b>2.</b> Agent sends registration link<br><b>3.</b> Click link → event landing page<br><b>4.</b> Show registration confirmation',
+      value: 'From an email to a registration in a single SMS thread — no app, no login, no friction. The customer went from awareness to action in minutes.'
+    },
+    {
+      label: 'Marketer – Full Attribution Loop Closed',
+      img: 'screenshots/08%20-%20Campaign%20Members.png',
+      talk: 'Every interaction Bob just had — the email, the SMS conversation, the registration — it\'s all flowing back into Salesforce. Campaign member created. Touchpoints attributed. Full funnel visibility, automatically.<br><br>That\'s the customer side of this story. Now let\'s fast forward four weeks — and zoom out to the executive layer.',
+      click: '<b>1.</b> Navigate to Campaign record (August event)<br><b>2.</b> Open Campaign Members — show Bob\'s registration',
+      value: 'Every customer interaction — email open, SMS conversation, event registration — captured and attributed in Salesforce automatically. Complete funnel visibility in one place.'
+    },
+    {
+      label: 'CMO – Meet Dave Edwards',
+      img: 'screenshots/08.5%20-%20Meet%20Dave.png',
+      talk: 'The launch is live. But it wasn\'t easy getting here — a last-minute spec change, a creative refresh under pressure, a team that had to pivot with one week on the clock.<br><br>Now the campaign is running. And the numbers aren\'t where they need to be. The board meeting is approaching. Investors are expecting a strong product launch story. And the CMO is accountable for all of it.<br><br>This is the moment that separates a good leader from a great one. Not what happens when everything goes smoothly — but what happens when it doesn\'t, and the clock is running.<br><br>Meet Dave Edwards.',
+      click: '<b>1.</b> Transition to CMO perspective',
+      value: 'CMOs are under pressure to perform. They need their data aligned and the right intelligence to give them the insights they need to make critical business decisions quickly and adapt in real-time to changing environments.'
+    },
+    {
+      label: 'CMO – Campaign Performance Under Pressure',
+      img: 'screenshots/09%20-%20CMO%20Notification.png',
+      talk: 'Dave doesn\'t micromanage campaigns. He doesn\'t see every message. But he has notifications set for direct mentions — and one just came in.<br><br>Connie, the campaign\'s media and operations lead, flagged that the campaign is tracking below Q2 target heading into the board meeting — and suggested increasing the paid media budget to close the gap.<br><br>It\'s an understandable instinct. We\'re behind, the board meeting is close, pull the most obvious lever. But before Dave approves anything, he wants to understand what\'s actually driving the underperformance.',
+      click: '<b>1.</b> Open Slack as Dave Edwards<br><b>2.</b> Show notification badge on #ext-campaign-ex210-hc-battery-launch<br><b>3.</b> Open channel → show Jordan\'s @mention of Dave',
+      value: '@mention notifications ensure Dave sees what matters without having to watch every message. Slack filters signal from noise — and gives the CMO the right entry point to ask the right question.'
+    },
+    {
+      label: 'CMO – AI Uncovers Hidden Insights',
+      img: 'screenshots/10%20-%20CMO%20Insights.png',
+      talk: 'Dave replies directly in Connie\'s thread — and @mentions his campaign intelligence agent with one question: what\'s driving the underperformance.<br><br>The agent replies. Three signals, hiding in plain sight across the business.<br><br>Fifty-eight percent of conversions are concentrated in freeze-thaw climates — Gulf Coast, Upper Midwest, Western Canada. IoT asset data showing cold-weather wear patterns connected to purchase behavior. A third of spend is pointed the wrong direction.<br><br>One email subject line is converting at three times the rate of everything else. Fear of downtime — not specs — is the actual driver. That\'s engagement data meeting campaign analytics.<br><br>And 340 accounts are hitting warranty expiration in the next 90 days. Zero have been contacted. They convert at four times baseline when reached. That\'s service data and CRM data connecting for the first time.<br><br>Data typically fragmented across systems — IoT asset data, warranty records, campaign analytics, engagement history — is now unified. And AI connected the dots across all of them, found the pattern, and surfaced it as a clear recommendation. Right here in the thread where the conversation is already happening. The answer isn\'t more budget — it\'s better targeting. And now Dave has the receipts.<br><br>One question. Three decisions.',
+      click: '<b>1.</b> Open Slackbot as Dave<br><b>2.</b> Type: "What\'s driving the underperformance on the EX210 campaign?"<br><b>3.</b> Show Slackbot response — three insights + recommendation',
+      value: 'Slack + Data360 + Tableau + Agentforce — data typically fragmented across the enterprise, unified and synthesized by AI into clear recommendations. Surfaced in context, where the work already lives.'
+    },
+    {
+      label: 'CMO – Activating Budget Reallocation',
+      img: 'screenshots/11%20-%20CMO%20Response.png',
+      talk: 'Dave has what he needs. He replies in the same thread. He\'s not scheduling a meeting. He\'s not starting an email chain. He tells Maya and Connie to run with it.<br><br>The issue was raised here. The insight was surfaced here. The directive was given here. And the work continues here — one team, internal and external, never out of sync.',
+      click: '<b>1.</b> Dave goes back to #ext-campaign-ex210-hc-battery-launch<br><b>2.</b> Reply to Jordan\'s message in thread<br><b>3.</b> Show Dave\'s message tagging @maya_kapoor, @acme_agency, @priya_singh',
+      value: 'Insight → decision → activation — all in one thread, visible to internal and external teams simultaneously. No meeting, no email chain, no delay.'
+    },
+    {
+      label: 'CMO – Three Weeks Later, Back on Track',
+      img: 'screenshots/12%20-%20CMO%20On%20Track.png',
+      talk: 'Three weeks later. Dave checks in with Slackbot.<br><br>The campaign is 14% ahead of Q2 target. The geographic shift worked. The warranty segment is converting at four times baseline. Cold-weather creative from Acme Agency is the top performer across all channels. And the board meeting is tomorrow.<br><br>The anxiety is gone. Now he has a story.',
+      click: '<b>1.</b> Open Slackbot as Dave<br><b>2.</b> Type: "How\'s the EX210 campaign tracking?"<br><b>3.</b> Show Slackbot response — campaign 14% ahead of target',
+      value: 'Real-time campaign intelligence — no dashboard login, no report request. Ask a question, get a story backed by data.'
+    },
+    {
+      label: 'CMO – AI Drafts Board Talking Points',
+      img: 'screenshots/13%20-%20CMO%20Board%20Brief.png',
+      talk: 'Dave asks Slackbot to draft his board talking points. He doesn\'t pull a report. He doesn\'t brief a team. He asks.<br><br>Slackbot generates a complete board update — campaign performance, the pivot story, the three insight drivers, agency execution, attribution. Everything a board wants to hear, in the language they speak.<br><br>The board meeting? It went great.<br><br>That\'s not a better dashboard. That\'s a closed loop between signal and decision.',
+      click: '<b>1.</b> Dave types: "Draft my board talking points on the EX210 launch."<br><b>2.</b> Show Slackbot-generated board talking points',
+      value: 'AI-generated board talking points — from raw signal to executive narrative in seconds. Slackbot becomes the CMO\'s chief of staff.'
+    },
+    {
+      label: 'Close — The Through Line',
+      img: 'screenshots/00%20-%200%20-%20Journey%20Map.png',
+      talk: 'Remember where we started?<br><br>Maya built a campaign the right way — agency in the channel from day one, everyone moving together. A week before launch, the spec sheet changed. The date didn\'t move. Slackbot helped her wake up to the problem, mobilize the team, and get to Salesforce in one motion. The campaign went live.<br><br>Four weeks later, the numbers were behind. Connie flagged it. Dave asked one question. Three insights surfaced. He activated the whole team — including the agency — in a single channel message. Three weeks after that, the campaign is 14% ahead of target and Dave is walking into the boardroom with talking points Slackbot drafted in seconds.<br><br>The question the board is always asking isn\'t going away: what did marketing actually generate?<br><br>The CMOs who can answer it — confidently, in real time — aren\'t the ones with better dashboards. They\'re the ones who closed the loop between signal and decision.<br><br>Signal surfaces early. Decisions happen faster. Execution stays aligned. Not more tools — a go-to-market engine that actually runs together.',
+      click: '<b>1.</b> Verbal close — no clicks needed',
+      value: 'The through line: embedded agency collaboration, AI-powered campaign execution, real-time intelligence, and closed-loop decision-making. Signal → decision → action → attribution.'
+    }
+  ];
+
+  let currentStep = 0;
+
+  function buildPips() {
+    const pips = document.getElementById('wt-pips');
+    pips.innerHTML = '';
+    STEPS.forEach(function(_, i) {
+      const pip = document.createElement('div');
+      pip.className = 'wt-pip' + (i === currentStep ? ' active' : '');
+      pip.addEventListener('click', function() { goToStep(i); });
+      pips.appendChild(pip);
+    });
+  }
+
+  function goToStep(i) {
+    currentStep = i;
+    const s = STEPS[i];
+    document.getElementById('wt-step-label').textContent = s.label;
+    document.getElementById('wt-counter').textContent = (i + 1) + ' / ' + STEPS.length;
+    document.getElementById('wt-talk').innerHTML = s.talk;
+    var clickEl = document.getElementById('wt-click');
+    if (clickEl) clickEl.innerHTML = s.click;
+    document.getElementById('wt-value').innerHTML = s.value;
+
+    const img = document.getElementById('wt-img');
+    const ph  = document.getElementById('wt-placeholder');
+    if (s.img) {
+      img.src = s.img;
+      img.style.display = 'block';
+      ph.style.display  = 'none';
+    } else {
+      img.style.display = 'none';
+      ph.style.display  = 'flex';
+      ph.textContent    = 'Screenshot coming soon';
+    }
+
+    document.getElementById('wt-prev').disabled = (i === 0);
+    const nextBtn = document.getElementById('wt-next');
+    if (i === STEPS.length - 1) {
+      nextBtn.disabled = false;
+      nextBtn.classList.add('restart');
+      nextBtn.innerHTML = '&#8635;';
+      nextBtn.title = 'Restart';
+    } else {
+      nextBtn.disabled = false;
+      nextBtn.classList.remove('restart');
+      nextBtn.innerHTML = '&#8250;';
+      nextBtn.title = '';
+    }
+    buildPips();
+  }
+
+  function openModal(stepIndex) {
+    currentStep = stepIndex;
+    document.getElementById('wt-modal').classList.add('active');
+    goToStep(stepIndex);
+  }
+
+  document.getElementById('wt-close-btn').addEventListener('click', function() {
+    if (window.location.hash === '#preview') {
+      window.location.href = 'https://html-host-d041d4f41f5d.herokuapp.com/mfgcnx/index.html';
+    } else {
+      document.getElementById('wt-modal').classList.remove('active');
+    }
+  });
+  document.getElementById('wt-prev').addEventListener('click', function() {
+    if (currentStep > 0) goToStep(currentStep - 1);
+  });
+  document.getElementById('wt-next').addEventListener('click', function() {
+    if (currentStep < STEPS.length - 1) {
+      goToStep(currentStep + 1);
+    } else {
+      goToStep(0);
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('wt-modal').classList.contains('active')) return;
+    if (e.key === 'Escape')       document.getElementById('wt-modal').classList.remove('active');
+    if (e.key === 'ArrowRight') currentStep < STEPS.length - 1 ? goToStep(currentStep + 1) : goToStep(0);
+    if (e.key === 'ArrowLeft'  && currentStep > 0)                goToStep(currentStep - 1);
+  });
+
+  if (window.location.hash === '#preview') {
+    document.body.style.visibility = 'visible';
+    openModal(0);
+  }
+
+  function copyPrompt(id, btn) {
+    const text = document.getElementById(id).textContent.trim();
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(function() {
+        btn.textContent = 'Copy to clipboard';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
